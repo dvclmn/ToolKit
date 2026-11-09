@@ -22,7 +22,7 @@ struct WindowTabBarVisibilityReader: NSViewRepresentable {
   func updateNSView(_ view: WindowTabBarVisibilityView, context: Context) {
     // A representable can receive a new binding without recreating its NSView.
     view.isVisible = isVisible
-    view.refreshVisibility()
+    // Sampling waits for AppKit's next application update, including on attachment.
   }
 
   static func dismantleNSView(_ view: WindowTabBarVisibilityView, coordinator: ()) {

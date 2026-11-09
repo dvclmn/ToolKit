@@ -24,6 +24,8 @@ extension View {
   /// Each modifier instance owns independent state, initially `false`. The
   /// value describes the native window tab bar, including one shown manually
   /// for a single document; it does not describe a SwiftUI `TabView`.
+  /// Sampling starts after AppKit's next application window update, not during
+  /// attachment, so descendants initially receive `false`.
   ///
   /// Environment values flow into the modified content, not back into the
   /// view whose `body` installs this modifier. Use the binding overload when
@@ -59,9 +61,10 @@ extension View {
   ///   through `@State` on an `App`. Readers with different visibility values
   ///   can repeatedly overwrite each other and trigger UI update loops.
   ///
-  /// Updates arrive asynchronously on the main queue after attachment and
-  /// AppKit window updates. Until attachment, and while detached, the binding
-  /// retains its existing value. Only changed values are written.
+  /// Visibility is sampled using `NSWindow.tabbedWindows != nil`, asynchronously
+  /// on the main queue after AppKit's application window updates. Attachment
+  /// itself does not sample tab state. Until the first sample, and while detached,
+  /// the binding retains its existing value. Only changed values are written.
   ///
   /// See <doc:WindowTabBarVisibility> for environment scope and lifecycle details.
   @MainActor
@@ -76,12 +79,4 @@ extension View {
   }
 }
 
-@MainActor
-private struct WindowTabBarVisibilityModifier: ViewModifier {
-  @State private var isTabBarVisible = false
-
-  func body(content: Content) -> some View {
-    content.readWindowTabBarVisibility($isTabBarVisible)
-  }
-}
 #endif

@@ -8,4 +8,6 @@ ViewTools Overview here.
 
 ## Topics
 
-### Example Topic 
+### Window Presentation
+
+- <doc:WindowTabBarVisibility>

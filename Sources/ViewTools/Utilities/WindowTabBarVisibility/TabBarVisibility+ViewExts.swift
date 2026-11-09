@@ -1,19 +1,44 @@
 //
-//  WindowTabBarVisibility.swift
+//  TabBarVisibility+ViewExts.swift
 //  ToolKit
 //
 //  Created by Dave Coleman on 9/11/2026.
 //
 
 #if os(macOS)
-import AppKit
 import SwiftUI
 
 extension View {
-  /// Reads whether this view's containing window displays its native tab bar.
+  /// Provides the containing window's native tab-bar visibility to descendants.
   ///
-  /// This includes a tab bar shown manually for a single window. It does not
-  /// count documents or inspect the application's key window.
+  /// Install this once on each window's root content. Descendants can read
+  /// `@Environment(\.isWindowTabBarVisible)` without owning a binding.
+  ///
+  /// ```swift
+  /// DocumentGroup(newDocument: MyDocument()) { file in
+  ///   EditorView(document: file.$document)
+  ///     .readWindowTabBarVisibility()
+  /// }
+  /// ```
+  ///
+  /// Each modifier instance owns independent state, initially `false`. The
+  /// value describes the native window tab bar, including one shown manually
+  /// for a single document; it does not describe a SwiftUI `TabView`.
+  ///
+  /// Environment values flow into the modified content, not back into the
+  /// view whose `body` installs this modifier. Use the binding overload when
+  /// that view also needs the value directly.
+  ///
+  /// See <doc:WindowTabBarVisibility> for state ownership and update behaviour.
+  @MainActor
+  public func readWindowTabBarVisibility() -> some View {
+    modifier(WindowTabBarVisibilityModifier())
+  }
+
+  /// Reads native tab-bar visibility into a binding and the content's environment.
+  ///
+  /// Use this overload when the installing view needs the value directly as
+  /// well as providing it to descendants through `isWindowTabBarVisible`.
   ///
   /// ```swift
   /// @State private var isTabBarVisible = false
@@ -28,23 +53,35 @@ extension View {
   /// }
   /// ```
   ///
-  /// Attach once at the root of each window's content and share the resulting
-  /// state with child views as needed. Updates arrive asynchronously on the
-  /// main queue, after attachment and AppKit window updates. Until attachment,
-  /// and while detached, the binding retains its existing value.
+  /// - Parameter isVisible: Writable state owned by this window's content.
+  ///   Treat it as reader output, not a way to show or hide the tab bar.
+  /// - Important: Never share this binding between separate windows, including
+  ///   through `@State` on an `App`. Readers with different visibility values
+  ///   can repeatedly overwrite each other and trigger UI update loops.
   ///
-  /// The reader checks the current tab group after each application window
-  /// update, rather than relying on undocumented KVO notifications for
-  /// `NSWindowTabGroup.isTabBarVisible`. Only changed values are written.
+  /// Updates arrive asynchronously on the main queue after attachment and
+  /// AppKit window updates. Until attachment, and while detached, the binding
+  /// retains its existing value. Only changed values are written.
+  ///
+  /// See <doc:WindowTabBarVisibility> for environment scope and lifecycle details.
   @MainActor
   public func readWindowTabBarVisibility(_ isVisible: Binding<Bool>) -> some View {
-    background {
-      WindowTabBarVisibilityReader(isVisible: isVisible)
-        .frame(width: 0, height: 0)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
+    environment(\.isWindowTabBarVisible, isVisible.wrappedValue)
+      .background {
+        WindowTabBarVisibilityReader(isVisible: isVisible)
+          .frame(width: 0, height: 0)
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+      }
   }
 }
 
+@MainActor
+private struct WindowTabBarVisibilityModifier: ViewModifier {
+  @State private var isTabBarVisible = false
+
+  func body(content: Content) -> some View {
+    content.readWindowTabBarVisibility($isTabBarVisible)
+  }
+}
 #endif

@@ -83,6 +83,15 @@ extension EnvironmentValues {
   @Entry public var axisMapping: AxisMapping = .identity
 
   @Entry public var contentMode: ContentMode?
+  /// Whether the containing window displays its native macOS tab bar.
+  ///
+  /// Defaults to `false`. Install `readWindowTabBarVisibility()` on an
+  /// ancestor to provide live values; this key does not observe a window itself.
+  /// Both reader overloads supply this value to their modified content.
+  ///
+  /// This includes a tab bar shown manually for one document. It does not
+  /// describe a SwiftUI `TabView` or an app-wide document count.
+  /// See <doc:WindowTabBarVisibility> for window-scoped ownership and timing.
   @Entry public var isWindowTabBarVisible: Bool = false
 
 

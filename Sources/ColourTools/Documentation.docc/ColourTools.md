@@ -54,6 +54,11 @@ The target also contains a small set of opinionated tools for luminance, contras
 - ``ColourChroma``
 - ``ColourPurpose``
 
+### Resolved Drawing Colours
+
+- ``ResolvedSRGBColour``
+- <doc:ResolvedColours>
+
 ### SwiftUI and AppKit Bridges
 
 - ``SwiftUIColourConvertible``

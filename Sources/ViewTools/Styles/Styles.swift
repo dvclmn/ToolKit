@@ -32,10 +32,6 @@ public struct Styles {
   public static let toolbarHeightQuaternary: Double = 26
   public static let toolbarHeightQuinary: Double = 22
 
-  // MARK: Info bar
-  public static let infoBarHeight: Double = 24
-  public static let infoBarDefaultHeight: Double = 38
-
   public static let titleBarHeight: Double = 26
   public static let overScroll: Double = 200
 

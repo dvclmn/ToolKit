@@ -9,7 +9,7 @@ import SwiftUI
 
 extension ToolbarContent {
   @ToolbarContentBuilder
-  public func backgroundVisibilityCompatible(_ visibility: Visibility) -> some ToolbarContent {
+  public func sharedBackgroundVisibilityCompatible(_ visibility: Visibility) -> some ToolbarContent {
     if #available(macOS 26, iOS 26, *) {
       self.sharedBackgroundVisibility(visibility)
     } else {

@@ -20,9 +20,3 @@ The resolved value is `Equatable` and `Sendable`. Its initialisers clamp compone
 ## Framework resolution
 
 The `Color` initialiser bridges through `NSColor`; it does not accept or resolve against a SwiftUI environment. Recreate snapshots when the relevant appearance changes. The `NSColor` initialiser requires a colour that supports conversion to RGB; pattern colours are not supported. The existing calibrated AppKit output and sRGB Core Graphics output are retained by this extraction.
-
-## Migrating from ViewKit
-
-BaseUI retains `ResolvedTrackColour` as a public type alias of `ResolvedSRGBColour`. Existing QuickSlider call sites continue to work without an additional import. Independent clients can import ColourTools and use the new name directly. Slider gradient stops, checkerboard parameters and track rendering remain in BaseUI because they describe the slider drawing recipe.
-
-This is source compatibility for rebuilt clients, not binary compatibility for already compiled BaseUI clients. Integrate the ToolKit addition before the ViewKit alias; consumers resolving ToolKit remotely need a release containing the new type.

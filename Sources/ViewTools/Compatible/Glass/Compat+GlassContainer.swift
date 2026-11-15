@@ -12,7 +12,7 @@ import SwiftUI
 /// From the docs:
 /// A view that combines multiple glass shapes into a single
 /// shape that can morph individual shapes into one another.
-public struct GlassEffectCompatible<Content: View>: View {
+public struct GlassEffectContainerCompatible<Content: View>: View {
 
   let spacing: CGFloat?
   let content: () -> Content

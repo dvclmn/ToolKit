@@ -9,18 +9,18 @@ import SwiftUI
 
 public struct DebugFrameModifier: ViewModifier {
   @Environment(\.isDebugMode) private var isDebugMode
+  @Environment(\.debugLabelsHidden) private var debugLabelsHidden
   let label: String
   let labelOpacity: CGFloat
   let colour: Color
-  let isEnabled: Bool
 
   public func body(content: Content) -> some View {
     content
-      .border(colour.opacity(isEnabled ? 0.3 : 0.0), width: 1)
+      .border(colour.opacity(isDebugMode ? 0.3 : 0.0), width: 1)
       .overlay(alignment: .topLeading) {
-        if isEnabled, isDebugMode, !label.isEmpty {
+        if isDebugMode, !debugLabelsHidden, !label.isEmpty {
           Text(label)
-            .font(.caption2)
+            .font(.caption2.scaledCompatible(by: 0.8))
             .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(colour.opacity(0.8))
             .padding(.horizontal, 2)

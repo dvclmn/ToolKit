@@ -25,8 +25,6 @@ extension EnvironmentValues {
   @Entry public var minIntegerLength: Int?
 }
 
-public protocol ValueFormattable {}
-
 extension View {
   public func formatValue(_ format: @escaping @Sendable (Double) -> String) -> some View {
     self.environment(\.formatValue, ValueFormatter(format))

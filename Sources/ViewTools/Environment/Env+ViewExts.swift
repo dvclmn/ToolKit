@@ -9,8 +9,12 @@ import SwiftUI
 
 extension View {
 
-  public func isDebugMode(_ mode: Bool) -> some View {
+  public func isDebugMode(_ mode: Bool = true) -> some View {
     self.environment(\.isDebugMode, mode)
+  }
+
+  public func debugLabelsHidden(_ mode: Bool = true) -> some View {
+    self.environment(\.debugLabelsHidden, mode)
   }
 
   /// Adds a String value to Environment Key `helpText`, and sets

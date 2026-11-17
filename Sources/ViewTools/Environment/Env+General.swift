@@ -68,6 +68,7 @@ extension EnvironmentValues {
   /// Prefer `viewModes` for new code.~~
 
   @Entry public var isDebugMode: Bool = false
+  @Entry public var debugLabelsHidden: Bool = false
   @Entry public var isEmphasised: Bool = false
 
   /// Note: `isCompactMode` is handy to have, for basic on/off

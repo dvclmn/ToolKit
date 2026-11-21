@@ -18,7 +18,11 @@ public typealias NumberGrouping = FloatingPointFormatStyle<Double>.Configuration
 extension FloatFormattable {
   /// Renders the value using a display preset.
   public func displayString(_ preset: FloatDisplayPreset) -> String {
-    render(using: preset.format, with: preset.labelStyle, delimiter: "#?#")
+    render(
+      using: preset.format,
+      with: preset.labelStyle,
+      delimiter: "#?#"
+    )
   }
 
   /// Renders the value as a display fragment.

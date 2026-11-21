@@ -12,7 +12,16 @@ import CoreTools
 /// Deliberately limited to numeric concerns only — no separator,
 /// label, or grouping/joining logic lives here.
 public struct FloatDisplayFormat: Equatable, Sendable {
-  /// Number of fractional decimal places to render.
+  public enum Style: Equatable, Sendable {
+    case number
+    /// Renders a ratio as a percentage, with `1.0` representing `100%`.
+    case percent
+  }
+
+  public var style: Style = .number
+
+  /// Fractional decimal places to render. The percent style treats this as a
+  /// maximum and omits trailing zeroes.
   public var decimalPlaces: Int
   
   /// Optional minimum number of integer digits to render.
@@ -51,10 +60,19 @@ extension FloatDisplayFormat {
   }
 
   public static var `default`: Self { .init() }
+
+  /// A percentage with up to two fractional digits.
+  public static var percent: Self {
+    var format = Self()
+    format.style = .percent
+    return format
+  }
 }
 
 extension BinaryFloatingPoint {
-  /// Converts the value to a percentage string within a range.
+  /// Renders the value's position within a range, mapping the lower bound
+  /// to 0% and the upper bound to 100%. For ratios such as canvas zoom,
+  /// use `displayString(.percent)` on the scale itself.
   public func toPercentString(
     within range: ClosedRange<Self>,
     decimalPlaces: Int = 0

@@ -21,6 +21,10 @@ public enum FloatDisplayPreset: String, CaseIterable, Sendable {
   /// Always reserve sign space, replacing visible plus signs with a space.
   case showSign
 
+  /// A ratio rendered as a localised percentage with up to two fractional digits.
+  /// For example, `0.5` is 50%, `1.0` is 100%, and `2.0` is 200%.
+  case percent
+
   /// The concrete format for the preset.
   public var format: FloatDisplayFormat {
     switch self {
@@ -28,6 +32,7 @@ public enum FloatDisplayPreset: String, CaseIterable, Sendable {
       case .concise: .init(decimalPlaces: 0)
       case .wholeNumber: .init(decimalPlaces: 0)
       case .showSign: .init(sign: .always(renderPlusSign: false))
+      case .percent: .percent
     }
   }
 

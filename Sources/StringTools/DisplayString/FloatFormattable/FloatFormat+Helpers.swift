@@ -9,10 +9,12 @@ import Foundation
 
 extension FloatFormattable {
   /// Renders the value using a floating-point display format.
-  public func render(using format: FloatDisplayFormat = .default) -> String {
+  public func render(using format: FloatDisplayFormat) -> String {
 
     let result: String
-    if let integerLength = format.integerLength {
+    if format.style == .percent {
+      result = renderPercent(format: format)
+    } else if let integerLength = format.integerLength {
       result = renderWithIntegerLength(integerLength, format: format)
     } else {
       result = renderWithoutIntegerLength(format: format)
@@ -21,6 +23,26 @@ extension FloatFormattable {
     return format.sign.shouldPostProcess
       ? format.sign.processingLeadingPlus(in: result)
       : result
+  }
+
+  private func renderPercent(format: FloatDisplayFormat) -> String {
+    let fraction = 0...max(0, format.decimalPlaces)
+    let precision: FloatingPointFormatStyle<Double>.Configuration.Precision
+    if let integerLength = format.integerLength {
+      precision = .integerAndFractionLength(
+        integerLimits: integerLength...,
+        fractionLimits: fraction,
+      )
+    } else {
+      precision = .fractionLength(fraction)
+    }
+
+    return Double(self).formatted(
+      .percent
+        .precision(precision)
+        .grouping(format.grouping)
+        .sign(strategy: format.sign.toNativeStrategy)
+    )
   }
 
   private func renderWithoutIntegerLength(format: FloatDisplayFormat) -> String {

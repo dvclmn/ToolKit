@@ -25,6 +25,12 @@ render as labelled numeric components. Use ``DisplayPresetRenderable`` for quick
 preset-based output and ``FloatDisplayFormat`` when a call site needs explicit
 control over decimal places, grouping, integer length, or sign display.
 
+## Percentages
+
+Use `value.displayString(.percent)` for a ratio. With an English locale, `0.5` renders as `50%`, `1.0` as `100%`, and `2.0` as `200%`. Foundation supplies the locale's number formatting and percent sign placement. The preset shows up to two fractional digits and omits trailing zeroes.
+
+Use `value.toPercentString(within: range)` for progress through a range. For example, `15.0.toPercentString(within: 10...20)` displays `50%`. Here the bounds define 0% and 100%.
+
 ## Topics
 
 ### Building Output

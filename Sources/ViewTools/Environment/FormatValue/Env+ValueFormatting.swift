@@ -30,6 +30,9 @@ extension View {
     self.environment(\.formatValue, ValueFormatter(format))
   }
 
+  /// Formats the control's value using a preset. Pass `FloatDisplayPreset.percent`
+  /// explicitly to render the value itself as a ratio.
+  @_disfavoredOverload // Preserve the range-based interpretation of `.formatValue(.percent)`.
   public func formatValue(_ preset: FloatDisplayPreset) -> some View {
     self.environment(\.formatValue, ValueFormatter { $0.displayString(preset) })
   }

@@ -30,7 +30,7 @@ extension Modifiers {
   ]
 
   /// Default display string uses symbols, e.g. "[􀆕, 􀆔]"
-  public var displayString: String {
+  public var displayString: String? {
     displayString(using: .icon)
   }
 
@@ -38,32 +38,32 @@ extension Modifiers {
   /// - Parameter elements: Which elements to include for each modifier.
   /// - Returns: A string like "[Option, Command]", "[􀆕, 􀆔]", or
   ///   "[Option 􀆕, Command 􀆔]".
-  public func displayString(using elements: ModifierDisplayElements) -> String {
-    /// Build parts in canonical order for stable output
+  public func displayString(using elements: ModifierDisplayElements) -> String? {
+    // Build parts in canonical order for stable output
     var parts: [String] = []
 
     for key in Self.displayOrder where self.contains(key) {
       guard let meta = Self.metadata[key] else { continue }
 
       switch elements {
-      case .name:
-        parts.append(meta.name)
-      case .icon:
-        parts.append(meta.symbol)
-      case .both:
-        parts.append("\(meta.name) \(meta.symbol)")
-      default:
-        /// Fallback to icon if an unknown combination is provided
-        parts.append(meta.symbol)
+      case .name: parts.append(meta.name)
+      case .icon: parts.append(meta.symbol)
+      case .both: parts.append("\(meta.name) \(meta.symbol)")
+      default: break
       }
     }
 
-    return "[" + parts.joined(separator: ", ") + "]"
+    return if !parts.isEmpty {
+      "[" + parts.joined(separator: ", ") + "]"
+    } else {
+      nil
+    }
+
   }
 }
 
 extension Modifiers: CustomStringConvertible {
-  public var description: String { displayString }
+  public var description: String { displayString ?? "None" }
 }
 
 public struct ModifierDisplayElements: OptionSet, Sendable {

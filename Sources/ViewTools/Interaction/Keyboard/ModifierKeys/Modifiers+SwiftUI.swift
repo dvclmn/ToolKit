@@ -22,7 +22,7 @@ extension EventModifiers {
 
   public var displayName: String {
     let modifiers = Modifiers(from: self)
-    return modifiers.displayString
+    return modifiers.displayString ?? "None"
   }
 
   public init(from modifiers: Modifiers) {

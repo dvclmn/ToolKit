@@ -8,14 +8,17 @@
 import SwiftUI
 
 public enum KeyboardElementDisplayStyle {
-  case name(isAbbreviated: Bool = true) // E.g. Return
-  case symbolLiteral // E.g. 􀅇
-  
+  /// E.g. Return
+  case name(isAbbreviated: Bool = true)
+
+  /// E.g. 􀅇
+  case symbolLiteral
+
   public var isSymbol: Bool {
     if case .symbolLiteral = self { return true }
     return false
   }
-  
+
   public var isAbbreviated: Bool {
     switch self {
       case .name(let abbr): return abbr
@@ -30,9 +33,15 @@ extension KeyboardShortcut {
     keyStyle: KeyboardElementDisplayStyle = .symbolLiteral,
     modifierStyle: KeyboardElementDisplayStyle = .symbolLiteral,
   ) -> String {
-    let modifierString = Modifiers(from: modifiers).displayString
-//    let modifiers: String = modifierStyle.isSymbol ? modifiers.symbols : modifiers.names
-    let key: String = keyStyle.isSymbol ? String(key.symbolLiteral).uppercased() : key.name(isAbbreviated: keyStyle.isAbbreviated)
+    let modifierString = Modifiers(from: modifiers).displayString ?? ""
+    let key: String = keyString(style: keyStyle)
+
     return modifierString + key
+  }
+
+  private func keyString(style: KeyboardElementDisplayStyle) -> String {
+    style.isSymbol
+      ? String(key.symbolLiteral).uppercased()
+      : key.name(isAbbreviated: style.isAbbreviated)
   }
 }

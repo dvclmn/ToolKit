@@ -33,7 +33,7 @@ extension DisplayBlock {
           fragment.render(using: format, with: labelStyle, delimiter: delimiter)
 
         case .labeled(let label):
-          label.toString(using: format, with: labelStyle)
+          label.render(using: format, with: labelStyle)
 
         case .divider(let text):
           text.value

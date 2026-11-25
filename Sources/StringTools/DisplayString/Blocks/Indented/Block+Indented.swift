@@ -38,35 +38,24 @@ extension Indented {
     with labelStyle: AbbreviableLabel.Style = .standard,
   ) -> String {
 
-    let blocks =
+    let renderedBlocks =
       content.isEmpty
       ? ["(No items)"]
       : content.map {
         $0.render(using: format, with: labelStyle)
       }
 
-    let elements = indentedElements(renderedBlocks: blocks)
+    let renderer = LineRenderer(displayStyle: displayStyle, indentation: indentation)
+    let indentedLines = renderer.indentedLines(renderedBlocks)
 
-    let result = elements.reduce(into: "") { partial, item in
-      partial += "\n" + item
+    let result = indentedLines.reduce(into: "") { output, line in
+      output += "\n" + line
     }
 
     let effectiveTitle = title ?? ""
 
     return effectiveTitle + result + "\n"
 
-  }
-
-  private func indentedElements(
-    renderedBlocks: [String],
-//    indent: String = "  ",
-//    isLastElement: Bool = false,
-  ) -> [String] {
-    let builder = LineRenderer(
-      displayStyle: displayStyle,
-      indentation: indentation
-    )
-    return builder.indentedLines(renderedBlocks)
   }
 }
 

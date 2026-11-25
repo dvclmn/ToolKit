@@ -5,30 +5,23 @@
 //  Created by Dave Coleman on 4/10/2025.
 //
 
-import AppKit
+import CoreTools
 
-/// A label-and-value pair.
+/// A labelled value that can be wrapped in a display block or used as a numeric
+/// component of ``FloatComponentsLabeled``.
 ///
-/// `Labeled` can be used as a standalone ``DisplayBlock`` such as
-/// `"Dimensions: 260 x 410"`, or as an individual component inside
-/// ``FloatComponentsLabeled`` such as `"W 260"`.
-///
-/// Separator ownership:
-/// - The separator between this label and its value (`separator`, default `" "`) lives here.
-/// - The separator between a top-level block label and its content (e.g. `": "`) is supplied
-///   by the `DisplayBlock` rendering layer.
-/// - the delimiter between labelled numeric components (e.g. `" x "`) lives on `FloatComponentsLabeled`.
-
-// TODO: An alternate doc comment, need to compare and choose
-/// A labelled value and the separator used between its label and value.
-///
-/// A Labeled value can be wrapped in a display block or represent one numeric
-/// component of a composite value. Its separator applies within the pair.
-///  The composite renderer supplies the delimiter between its rendered components.
+/// Its separator applies within the pair, as in `"Width: 260"` or `"W 260"`.
+/// The composite renderer supplies the delimiter between its rendered components.
 public struct Labeled: Sendable {
 
-  /// The label displayed before the value.
+  /// The label that identifies the value.
   public let label: AbbreviableLabel
+
+  /// An optional icon for view renderers. Plain-text output uses the label text.
+  public let icon: IconLiteral?
+
+  /// A preferred visual presentation for renderers that support label display.
+  public internal(set) var labelDisplayOverride: LabelDisplay?
 
   /// The label displayed before the value.
   @available(*, deprecated, renamed: "label")
@@ -37,8 +30,7 @@ public struct Labeled: Sendable {
   /// The optional value displayed after the label.
   public let value: DisplayFragment?
 
-  /// Separator between the label text and the value,
-  /// e.g. the space in `W 260`. Defaults to `" "`.
+  /// Separator between the label text and the value. Defaults to `": "`.
   public let separator: String
 
   /// Per-item float format override. Inherits from context when `nil`.
@@ -51,8 +43,11 @@ public struct Labeled: Sendable {
     separator: String = ": ",
     formatOverride: FloatDisplayFormat? = nil,
     styleOverride: AbbreviableLabel.Style? = nil,
+    icon: IconLiteral? = nil,
   ) {
     self.label = label
+    self.icon = icon
+    self.labelDisplayOverride = nil
     self.separator = separator
     self.value = value
     self.formatOverride = formatOverride
@@ -67,11 +62,13 @@ public struct Labeled: Sendable {
     formatOverride: FloatDisplayFormat? = nil,
     styleOverride: AbbreviableLabel.Style? = nil,
   ) {
-    self.label = key
-    self.separator = separator
-    self.value = value
-    self.formatOverride = formatOverride
-    self.styleOverride = styleOverride
+    self.init(
+      label: key,
+      value: value,
+      separator: separator,
+      formatOverride: formatOverride,
+      styleOverride: styleOverride,
+    )
   }
 }
 
@@ -86,11 +83,23 @@ extension Labeled {
     separator: String = ": ",
     format: FloatDisplayFormat? = nil,
   ) {
+    self.init(label, value: value, icon: nil, separator: separator, format: format)
+  }
+
+  /// Creates a labelled value with an icon for compatible view renderers.
+  public init(
+    _ label: String,
+    value: Any?,
+    icon: IconLiteral?,
+    separator: String = ": ",
+    format: FloatDisplayFormat? = nil,
+  ) {
     self.init(
       label: AbbreviableLabel(label),
       value: DisplayFragment.make(from: value),
       separator: separator,
       formatOverride: format,
+      icon: icon,
     )
   }
 }
@@ -123,9 +132,8 @@ extension Labeled {
 
 extension Labeled {
 
-  // I THINK THIS SHOULD BE NAMED RENDER
   /// Renders `"<label><separator><value>"`, e.g. `"W 260"`.
-  package func toString(
+  package func render(
     using format: FloatDisplayFormat = .default,
     with labelStyle: AbbreviableLabel.Style = .standard,
   ) -> String {

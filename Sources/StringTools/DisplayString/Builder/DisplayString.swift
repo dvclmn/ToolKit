@@ -59,10 +59,13 @@ extension DisplayString {
     )
   }
 
-  /// The rendered top-level blocks, before joining with the line separator.
-  public var lines: [String] {
-    blocks.map { $0.render(using: format, with: labelStyle) }
+  /// One string per top-level block. Each string can contain multiple lines.
+  public var renderedBlocks: [String] {
+    blocks.renderedBlocks(labelStyle: labelStyle, format: format)
   }
+
+  /// The rendered top-level blocks, before joining with the line separator.
+  public var lines: [String] { renderedBlocks }
 
   /// Returns a copy that renders floating-point values with the supplied number
   /// of decimal places.
@@ -85,14 +88,22 @@ extension Array where Element == DisplayBlock {
     labelStyle: AbbreviableLabel.Style = .standard,
     format: FloatDisplayFormat = .default,
   ) -> String {
-    lines(labelStyle: labelStyle, format: format).joined(lineSeparator)
+    renderedBlocks(labelStyle: labelStyle, format: format).joined(lineSeparator)
   }
 
-  /// Renders each display block independently.
-  public func lines(
+  /// Renders each display block independently. Each string can contain multiple lines.
+  public func renderedBlocks(
     labelStyle: AbbreviableLabel.Style = .standard,
     format: FloatDisplayFormat = .default,
   ) -> [String] {
     map { $0.render(using: format, with: labelStyle) }
+  }
+
+  /// Returns the rendered strings at their original block boundaries.
+  public func lines(
+    labelStyle: AbbreviableLabel.Style = .standard,
+    format: FloatDisplayFormat = .default,
+  ) -> [String] {
+    renderedBlocks(labelStyle: labelStyle, format: format)
   }
 }

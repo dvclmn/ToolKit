@@ -7,8 +7,6 @@
 /// A value used as the content of a text block or as the value in a labelled pair.
 /// It can render to one or more lines.
 ///
-/// A type-erased display fragment.
-///
 /// `DisplayFragment` stores any value that can render itself with a
 /// ``FloatDisplayFormat``, label style, and delimiter. This lets
 /// ``DisplayBlock`` and ``Labeled`` keep a single value type instead of carrying

@@ -48,7 +48,7 @@ extension FloatComponentsLabeled {
     delimiter: String = ", ",
   ) -> String {
     components
-      .map { $0.toString(using: format, with: labelStyle) }
+      .map { $0.render(using: format, with: labelStyle) }
       .joined(delimiter)
   }
 }

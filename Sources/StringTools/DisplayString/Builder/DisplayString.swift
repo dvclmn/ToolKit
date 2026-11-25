@@ -5,11 +5,10 @@
 //  Created by Dave Coleman on 2/10/2025.
 //
 
-
 /// A rendered text description built from display blocks.
 public struct DisplayString {
 
-  private let components: [DisplayBlock]
+  private let blocks: [DisplayBlock]
 
   /// Separator inserted between each top-level block. Defaults to `"\n"`.
   private let lineSeparator: String
@@ -22,12 +21,12 @@ public struct DisplayString {
   private let labelStyle: AbbreviableLabel.Style
 
   public init(
-    _ components: [DisplayBlock],
+    _ blocks: [DisplayBlock],
     separator: String,
     format: FloatDisplayFormat,
     labelStyle: AbbreviableLabel.Style,
   ) {
-    self.components = components
+    self.blocks = blocks
     self.lineSeparator = separator
     self.format = format
     self.labelStyle = labelStyle
@@ -46,14 +45,14 @@ extension DisplayString {
     self.lineSeparator = separator
     self.format = format
     self.labelStyle = labelStyle
-    self.components = content()
+    self.blocks = content()
   }
 }
 
 extension DisplayString {
   /// The fully rendered text.
   public var text: String {
-    components.output(
+    blocks.output(
       lineSeparator: lineSeparator,
       labelStyle: labelStyle,
       format: format,
@@ -62,7 +61,7 @@ extension DisplayString {
 
   /// The rendered top-level blocks, before joining with the line separator.
   public var lines: [String] {
-    components.map { $0.render(using: format, with: labelStyle) }
+    blocks.map { $0.render(using: format, with: labelStyle) }
   }
 
   /// Returns a copy that renders floating-point values with the supplied number
@@ -70,12 +69,12 @@ extension DisplayString {
   public func decimalPlaces(_ places: Int) -> DisplayString {
     var newFormat = format
     newFormat.decimalPlaces = places
-    return DisplayString(components, separator: lineSeparator, format: newFormat, labelStyle: labelStyle)
+    return DisplayString(blocks, separator: lineSeparator, format: newFormat, labelStyle: labelStyle)
   }
 
   /// Returns a copy that renders labels with the supplied style.
   public func labelStyle(_ style: AbbreviableLabel.Style) -> DisplayString {
-    DisplayString(components, separator: lineSeparator, format: format, labelStyle: style)
+    DisplayString(blocks, separator: lineSeparator, format: format, labelStyle: style)
   }
 }
 

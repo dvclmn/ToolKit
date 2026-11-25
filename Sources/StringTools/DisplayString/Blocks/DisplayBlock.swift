@@ -8,7 +8,7 @@
 import AppKit
 import Foundation
 
-/// A top-level node in a display string.
+/// A renderable block in a display string or an indented section.
 ///
 /// Each block knows how to render itself using a floating-point format and
 /// label style supplied by ``DisplayString``.

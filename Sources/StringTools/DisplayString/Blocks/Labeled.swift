@@ -17,7 +17,14 @@ import AppKit
 /// - The separator between this label and its value (`separator`, default `" "`) lives here.
 /// - The separator between a top-level block label and its content (e.g. `": "`) is supplied
 ///   by the `DisplayBlock` rendering layer.
-/// - The delimiter between sibling components (e.g. `" x "`) lives on `FloatComponentsLabeled`.
+/// - the delimiter between labelled numeric components (e.g. `" x "`) lives on `FloatComponentsLabeled`.
+
+// TODO: An alternate doc comment, need to compare and choose
+/// A labelled value and the separator used between its label and value.
+///
+/// A Labeled value can be wrapped in a display block or represent one numeric
+/// component of a composite value. Its separator applies within the pair.
+///  The composite renderer supplies the delimiter between its rendered components.
 public struct Labeled: Sendable {
 
   /// The label displayed before the value.

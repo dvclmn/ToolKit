@@ -46,7 +46,7 @@ extension Indented.LineRenderer {
   /// Builds a list of indented, tree-like lines from the provided element strings.
   /// - Parameter elements: Each element may span multiple lines. The first line
   ///   receives a branch prefix; subsequent lines receive a continuation prefix.
-  func render(_ elements: [String]) -> [String] {
+  func indentedLines(_ elements: [String]) -> [String] {
     switch displayStyle {
       case .plain:
         return elements.flatMap { element in
@@ -81,36 +81,6 @@ extension Indented.LineRenderer {
 
     return result
   }
-  //  func render(_ elements: [String]) -> [String] {
-  //    var result: [String] = []
-  //
-  //    for (index, element) in elements.enumerated() {
-  //      let isLastItem = index == elements.count - 1
-  //      let lines = element.lines()
-  //
-  //      for (lineIndex, line) in lines.enumerated() {
-  //        if lineIndex == 0 {
-  //          // First line: draw a branch followed by a horizontal.
-  //          result.append(
-  //            prefixForFirstLine(
-  //              isLastItem: isLastItem,
-  //              glyphs: <#T##Indented.IndentGlyphs#>
-  //            ) + " " + line
-  //          )
-  //        } else {
-  //          // Continuation lines: keep the column aligned.
-  //          result.append(
-  //            continuationPrefix(
-  //              isLastItem: isLastItem,
-  //              glyphs: <#T##Indented.IndentGlyphs#>,
-  //            ) + line
-  //          )
-  //        }
-  //      }
-  //    }
-  //
-  //    return result
-  //  }
 
   /// Prefix for the first line of an element.
   /// Uses a joining glyph when there are more siblings after this item,

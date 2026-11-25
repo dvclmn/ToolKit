@@ -45,7 +45,7 @@ extension Indented {
         $0.render(using: format, with: labelStyle)
       }
 
-    let elements = indentedElements(content: blocks)
+    let elements = indentedElements(renderedBlocks: blocks)
 
     let result = elements.reduce(into: "") { partial, item in
       partial += "\n" + item
@@ -58,12 +58,15 @@ extension Indented {
   }
 
   private func indentedElements(
-    content: [String],
+    renderedBlocks: [String],
 //    indent: String = "  ",
 //    isLastElement: Bool = false,
   ) -> [String] {
-    let builder = LineRenderer(displayStyle: displayStyle, indentation: indentation)
-    return builder.render(content)
+    let builder = LineRenderer(
+      displayStyle: displayStyle,
+      indentation: indentation
+    )
+    return builder.indentedLines(renderedBlocks)
   }
 }
 

@@ -4,7 +4,9 @@
 //
 //  Created by Dave Coleman on 14/4/2026.
 //
-
+/// A value used as the content of a text block or as the value in a labelled pair.
+/// It can render to one or more lines.
+///
 /// A type-erased display fragment.
 ///
 /// `DisplayFragment` stores any value that can render itself with a

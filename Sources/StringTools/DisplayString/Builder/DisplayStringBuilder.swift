@@ -8,6 +8,7 @@
 import Foundation
 
 /// A result builder that assembles ``DisplayBlock`` values.
+/// Each partial result is an array of display blocks
 @resultBuilder
 public struct DisplayStringBuilder {
 

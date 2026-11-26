@@ -33,16 +33,17 @@ extension Indented {
     self.indentation = indentation
   }
 
-  public func render(
+  func render(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style = .standard,
+    delimiter: String,
   ) -> String {
 
     let renderedBlocks =
       content.isEmpty
       ? ["(No items)"]
       : content.map {
-        $0.render(using: format, with: labelStyle)
+        $0.displayString(using: format, labels: labelStyle, delimiter: delimiter)
       }
 
     let renderer = LineRenderer(displayStyle: displayStyle, indentation: indentation)

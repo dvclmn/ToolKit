@@ -22,9 +22,9 @@ public enum DisplayBlock: Sendable {
 extension DisplayBlock {
 
   /// Renders the block using the supplied formatting context.
-  public func render(
+  public func displayString(
     using format: FloatDisplayFormat,
-    with labelStyle: AbbreviableLabel.Style,
+    labels labelStyle: AbbreviableLabel.Style,
     delimiter: String = ", ",
   ) -> String {
     let string: String? =
@@ -33,13 +33,13 @@ extension DisplayBlock {
           fragment.render(using: format, with: labelStyle, delimiter: delimiter)
 
         case .labeled(let label):
-          label.render(using: format, with: labelStyle)
+          label.render(using: format, with: labelStyle, delimiter: delimiter)
 
         case .divider(let text):
           text.value
 
         case .indented(let indented):
-          indented.render(using: format, with: labelStyle)
+          indented.render(using: format, with: labelStyle, delimiter: delimiter)
       }
 
     return string ?? ""

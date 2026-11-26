@@ -9,7 +9,7 @@ import Foundation
 
 extension FloatFormattable {
   /// Renders the value using a floating-point display format.
-  public func render(using format: FloatDisplayFormat) -> String {
+  public func displayString(using format: FloatDisplayFormat) -> String {
 
     let result: String
     if format.style == .percent {
@@ -67,6 +67,7 @@ extension FloatFormattable {
           )
         )
         .grouping(format.grouping)
+        .sign(strategy: format.sign.toNativeStrategy)
     )
   }
 

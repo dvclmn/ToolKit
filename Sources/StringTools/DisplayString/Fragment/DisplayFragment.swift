@@ -15,14 +15,18 @@ public struct DisplayFragment: Sendable {
   private let _render: @Sendable (FloatDisplayFormat, AbbreviableLabel.Style, String) -> String
 
   /// Wraps a renderable value.
-  public init<R: DisplayFragmentRenderable>(_ base: R) {
+  init<R: DisplayFragmentRenderable>(_ base: R) {
     self._render = { format, style, delimiter in
       base.render(using: format, with: style, delimiter: delimiter)
     }
   }
 
+  init(_ scalar: some FloatFormattable) {
+    _render = { format, _, _ in scalar.displayString(using: format) }
+  }
+
   /// Renders the stored value using the supplied formatting context.
-  public func render(
+  func render(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,
@@ -35,7 +39,13 @@ extension DisplayFragment {
   /// Creates a display fragment from an optional, dynamically typed value.
   public static func make(from value: Any?) -> DisplayFragment {
     switch value {
-      case let val as FloatComponentsLabeled:
+      case let fragment as DisplayFragment:
+        return fragment
+
+      case let scalar as any FloatFormattable:
+        return DisplayFragment(scalar)
+
+      case let val as any DisplayFragmentRenderable:
         return DisplayFragment(val)
 
       case let val as [CustomStringConvertible]:

@@ -23,7 +23,7 @@ public enum FloatDisplayPreset: String, CaseIterable, Sendable {
 
   /// A ratio rendered as a localised percentage with up to two fractional digits.
   /// For example, `0.5` is 50%, `1.0` is 100%, and `2.0` is 200%.
-  /// For custom precision, pass a format such as `.percent(maxFractionDigits: 1)` to `render(using:)`.
+  /// For custom precision, pass a format such as `.percent(maxFractionDigits: 1)` to `displayString(using:)`.
   case percent
 
   /// The concrete format for the preset.

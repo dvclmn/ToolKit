@@ -96,7 +96,7 @@ extension Array where Element == DisplayBlock {
     labelStyle: AbbreviableLabel.Style = .standard,
     format: FloatDisplayFormat = .default,
   ) -> [String] {
-    map { $0.render(using: format, with: labelStyle) }
+    map { $0.displayString(using: format, labels: labelStyle) }
   }
 
   /// Returns the rendered strings at their original block boundaries.

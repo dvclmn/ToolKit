@@ -16,6 +16,6 @@ extension BinaryFloatingPoint {
     decimalPlaces: Int = 0
   ) -> String {
     let percent = Double(toPercent(within: range))
-    return String(percent.render(using: .init(decimalPlaces: decimalPlaces)) + "%")
+    return String(percent.displayString(using: .init(decimalPlaces: decimalPlaces)) + "%")
   }
 }

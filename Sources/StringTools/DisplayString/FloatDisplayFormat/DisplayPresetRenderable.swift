@@ -7,11 +7,8 @@
 
 /// A value that can render itself using a ``FloatDisplayPreset``.
 ///
-/// Use this for concise call sites where a preset is enough. Types that need
-/// full control can expose ``FloatDisplayFormat`` directly through
-/// ``FloatFormattable`` or ``FloatComponentsLabeled``.
+/// The standard display string is derived from the preset method.
 public protocol DisplayPresetRenderable: Sendable {
-  var displayString: String { get }
   func displayString(_ preset: FloatDisplayPreset) -> String
 }
 

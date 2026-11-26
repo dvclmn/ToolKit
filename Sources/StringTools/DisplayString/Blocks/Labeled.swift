@@ -8,7 +8,7 @@
 import CoreTools
 
 /// A labelled value that can be wrapped in a display block or used as a numeric
-/// component of ``FloatComponentsLabeled``.
+/// component of a composite value such as a size.
 ///
 /// Its separator applies within the pair, as in `"Width: 260"` or `"W 260"`.
 /// The composite renderer supplies the delimiter between its rendered components.
@@ -129,8 +129,9 @@ extension Labeled {
   package func render(
     using format: FloatDisplayFormat = .default,
     with labelStyle: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
   ) -> String {
-    let parts = renderedParts(using: format, with: labelStyle)
+    let parts = renderedParts(using: format, with: labelStyle, delimiter: delimiter)
     return [parts.label, separator, parts.value].compactMap { $0 }.joined()
   }
 }

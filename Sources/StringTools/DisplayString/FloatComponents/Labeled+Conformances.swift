@@ -9,7 +9,20 @@
 import Foundation
 
 extension CGPoint: FloatComponentsLabeled {
-  var components: [Labeled] {
+  public func displayString(_ preset: FloatDisplayPreset) -> String {
+    displayString(using: .fromPreset(preset), labels: preset.labelStyle)
+  }
+
+  /// Formats each value and joins the labelled components with the delimiter.
+  public func displayString(
+    using format: FloatDisplayFormat,
+    labels: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> String {
+    render(using: format, with: labels, delimiter: delimiter)
+  }
+
+  package var components: [Labeled] {
     [
       .init("X", value: x),
       .init("Y", value: y),
@@ -18,7 +31,20 @@ extension CGPoint: FloatComponentsLabeled {
 }
 
 extension CGSize: FloatComponentsLabeled {
-  public var components: [Labeled] {
+  public func displayString(_ preset: FloatDisplayPreset) -> String {
+    displayString(using: .fromPreset(preset), labels: preset.labelStyle)
+  }
+
+  /// Formats each value and joins the labelled components with the delimiter.
+  public func displayString(
+    using format: FloatDisplayFormat,
+    labels: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> String {
+    render(using: format, with: labels, delimiter: delimiter)
+  }
+
+  package var components: [Labeled] {
     [
       .init(
         label: AbbreviableLabel("Width", abbreviated: "W"),
@@ -33,11 +59,37 @@ extension CGSize: FloatComponentsLabeled {
 }
 
 extension NSRect: FloatComponentsLabeled {
-  public var components: [Labeled] { origin.components + size.components }
+  public func displayString(_ preset: FloatDisplayPreset) -> String {
+    displayString(using: .fromPreset(preset), labels: preset.labelStyle)
+  }
+
+  /// Formats each value and joins the labelled components with the delimiter.
+  public func displayString(
+    using format: FloatDisplayFormat,
+    labels: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> String {
+    render(using: format, with: labels, delimiter: delimiter)
+  }
+
+  package var components: [Labeled] { origin.components + size.components }
 }
 
 extension CGVector: FloatComponentsLabeled {
-  public var components: [Labeled] {
+  public func displayString(_ preset: FloatDisplayPreset) -> String {
+    displayString(using: .fromPreset(preset), labels: preset.labelStyle)
+  }
+
+  /// Formats each value and joins the labelled components with the delimiter.
+  public func displayString(
+    using format: FloatDisplayFormat,
+    labels: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> String {
+    render(using: format, with: labels, delimiter: delimiter)
+  }
+
+  package var components: [Labeled] {
     [
       .init("DX", value: dx),
       .init("DY", value: dy),

@@ -35,7 +35,6 @@ behind availability checks where needed.
 - ``DisplayStringBuilder``
 - ``DisplayBlock``
 - ``DisplayFragment``
-- ``DisplayFragmentRenderable``
 - ``Labeled``
 - ``Indented``
 - ``IndentedLines``
@@ -46,7 +45,6 @@ behind availability checks where needed.
 - ``FloatDisplayFormat``
 - ``FloatDisplayPreset``
 - ``FloatFormattable``
-- ``FloatComponentsLabeled``
 - ``DisplayPresetRenderable``
 - ``SignDisplay``
 - ``AbbreviableLabel``

@@ -6,7 +6,7 @@
 //
 
 /// A value that can render itself as a display-string fragment.
-public protocol DisplayFragmentRenderable: Sendable {
+protocol DisplayFragmentRenderable: Sendable {
   func render(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
@@ -16,7 +16,7 @@ public protocol DisplayFragmentRenderable: Sendable {
 
 extension String: DisplayFragmentRenderable {
   /// Returns the string unchanged.
-  public func render(
+  func render(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,

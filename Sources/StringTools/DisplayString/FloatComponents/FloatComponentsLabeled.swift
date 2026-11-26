@@ -16,7 +16,7 @@ import Foundation
 ///
 /// Conforms to ``DisplayFragmentRenderable`` so composite values can participate
 /// in the ``DisplayStringBuilder``.
-public protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPresetRenderable {
+protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPresetRenderable {
 
   /// The ordered label+value components.
   /// E.g. `[("W", 260), ("H", 410)]` for a `CGSize`.
@@ -31,18 +31,32 @@ public protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPreset
 
 extension FloatComponentsLabeled {
 
-  /// Renders with a preset and the `.standard` label style.
+  /// Renders with a preset
   public func displayString(_ preset: FloatDisplayPreset) -> String {
     render(
       using: preset.displayFormat,
       with: preset.labelStyle,
     )
   }
+
+  // NOTE: I want to make `displayString()` the public interface,
+  // and `render()` internal
+  public func displayString(
+    using format: FloatDisplayFormat = .default,
+    with labelStyle: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> String {
+    render(
+      using: format,
+      with: labelStyle,
+      delimiter: delimiter
+    )
+  }
 }
 
 extension FloatComponentsLabeled {
 
-  public func render(
+  func render(
     using format: FloatDisplayFormat = .default,
     with labelStyle: AbbreviableLabel.Style = .standard,
     delimiter: String = ", ",

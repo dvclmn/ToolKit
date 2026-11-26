@@ -8,7 +8,7 @@
 import Foundation
 
 /// A floating-point value that can render itself using ``FloatDisplayFormat``.
-public protocol FloatFormattable: BinaryFloatingPoint, DisplayFragmentRenderable, DisplayPresetRenderable {
+protocol FloatFormattable: BinaryFloatingPoint, DisplayFragmentRenderable, DisplayPresetRenderable {
   func render(using format: FloatDisplayFormat) -> String
 }
 

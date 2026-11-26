@@ -11,12 +11,6 @@ import Foundation
 /// Deliberately limited to numeric concerns only — no separator,
 /// label, or grouping/joining logic lives here.
 public struct FloatDisplayFormat: Equatable, Sendable {
-  /// How the renderer interprets the input value.
-  public enum Style: Equatable, Sendable {
-    case number
-    /// Renders a ratio as a percentage, with `1.0` representing `100%`.
-    case percent
-  }
 
   public var style: Style = .number
 

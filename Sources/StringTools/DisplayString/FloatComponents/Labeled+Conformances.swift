@@ -9,7 +9,7 @@
 import Foundation
 
 extension CGPoint: FloatComponentsLabeled {
-  public var components: [Labeled] {
+  var components: [Labeled] {
     [
       .init("X", value: x),
       .init("Y", value: y),

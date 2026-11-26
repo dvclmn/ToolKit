@@ -26,7 +26,7 @@ extension FloatFormattable {
   }
 
   private func renderPercent(format: FloatDisplayFormat) -> String {
-    let fraction = 0...max(0, format.decimalPlaces)
+    let fraction = format.percentFractionDigits
     let precision: FloatingPointFormatStyle<Double>.Configuration.Precision
     if let integerLength = format.integerLength {
       precision = .integerAndFractionLength(

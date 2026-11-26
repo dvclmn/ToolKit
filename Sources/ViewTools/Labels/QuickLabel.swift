@@ -26,14 +26,12 @@ public struct QuickLabel: View {
   }
 
   public var body: some View {
-    
+
     Label {
       Text(label.localisedTextResource)
-//        .border(Color.orange.opacity(0.3))
     } icon: {
       if let icon = label.icon {
         IconView(icon)
-//          .border(Color.purple.opacity(0.3))
       }
     }
   }
@@ -41,7 +39,7 @@ public struct QuickLabel: View {
 
 extension LabelDescriptor {
   public var localisedTextKey: LocalizedStringKey { .init(text) }
-  
+
   public var localisedTextResource: LocalizedStringResource {
     .init(stringLiteral: text)
   }

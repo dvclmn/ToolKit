@@ -24,13 +24,16 @@ extension EnvironmentValues {
   /// will override the custom style. This works around that.
   @Entry public var labelDisplay: LabelDisplay? = nil
 
+
   // MARK: Label Title
-  @Entry public var labelTitleWeight: Font.Weight? = nil
+  // NOTE: There is no env value for `labelTitleColour`, as this can
+  // be achieved with the standard SwiftUI foregroundStyle modifier
+  @Entry public var labelTitleFontWeight: Font.Weight? = nil
   @Entry public var labelTitleFontStyle: Font? = nil
 
   // MARK: Label Icon
   @Entry public var labelIconColour: AnyShapeStyle? = nil
-  @Entry public var labelIconWeight: Font.Weight? = nil
+  @Entry public var labelIconFontWeight: Font.Weight? = nil
   @Entry public var labelIconFontStyle: Font? = nil
 
 }
@@ -39,22 +42,24 @@ extension EnvironmentValues {
 
 extension View {
 
+
   public func labelIconColour<S>(_ colour: S) -> some View where S: ShapeStyle {
     self.environment(\.labelIconColour, AnyShapeStyle(colour))
   }
 
-  public func labelFontWeight(
-    for part: LabelPart = .title,
-    _ weight: Font.Weight,
-  ) -> some View {
-    self.environment(part.isTitle ? \.labelTitleWeight : \.labelIconWeight, weight)
+  public func labelTitleFontWeight(_ weight: Font.Weight) -> some View {
+    self.environment(\.labelTitleFontWeight, weight)
+  }
+  public func labelIconFontWeight(_ weight: Font.Weight) -> some View {
+    self.environment(\.labelIconFontWeight, weight)
   }
 
-  public func labelFontStyle(
-    for part: LabelPart = .title,
-    _ style: Font,
-  ) -> some View {
-    self.environment(part.isTitle ? \.labelTitleFontStyle : \.labelIconFontStyle, style)
+
+  public func labelTitleFontStyle(_ style: Font) -> some View {
+    self.environment(\.labelTitleFontStyle, style)
+  }
+  public func labelIconFontStyle(_ style: Font) -> some View {
+    self.environment(\.labelIconFontStyle, style)
   }
 
   public func labelTextCase(_ textCase: Text.Case) -> some View {

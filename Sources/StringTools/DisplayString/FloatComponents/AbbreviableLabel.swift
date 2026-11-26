@@ -1,5 +1,5 @@
 //
-//  Model+DisplayPair.swift
+//  AbbreviableLabel.swift
 //  ToolKit
 //
 //  Created by Dave Coleman on 10/7/2025.

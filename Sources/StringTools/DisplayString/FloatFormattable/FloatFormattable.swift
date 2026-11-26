@@ -19,7 +19,7 @@ extension FloatFormattable {
   /// Renders the value using a display preset.
   public func displayString(_ preset: FloatDisplayPreset) -> String {
     render(
-      using: preset.format,
+      using: preset.displayFormat,
       with: preset.labelStyle,
       delimiter: "#?#"
     )

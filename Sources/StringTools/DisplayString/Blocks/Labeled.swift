@@ -106,50 +106,31 @@ extension Labeled {
 
 // MARK: - Rendering
 
-/// SPI rendering helpers for consumers that need the individual label/value
-/// pieces without exposing them as ordinary public API.
 extension Labeled {
-
-  /// Renders the label text only (no value or separator).
-  @_spi(Internal) public func labelPart(with style: AbbreviableLabel.Style) -> String {
-    label.abbreviableLabelText(with: style)
-  }
-
-  /// Renders the value only.
-  @_spi(Internal) public static func valuePart(
-    for label: Self,
-    using format: FloatDisplayFormat,
-    with labelStyle: AbbreviableLabel.Style,
+  /// Renders the label and optional value separately for structured renderers.
+  @_spi(Internal) public func renderedParts(
+    using format: FloatDisplayFormat = .default,
+    with labelStyle: AbbreviableLabel.Style = .standard,
     delimiter: String = ", ",
-  ) -> String? {
-    return label.value?.render(
-      using: format,
-      with: labelStyle,
-      delimiter: delimiter,
+  ) -> (label: String, value: String?) {
+    (
+      label: label.abbreviableLabelText(with: labelStyle),
+      value: value?.render(
+        using: formatOverride ?? format,
+        with: styleOverride ?? labelStyle,
+        delimiter: delimiter,
+      ),
     )
   }
 }
 
 extension Labeled {
-
   /// Renders `"<label><separator><value>"`, e.g. `"W 260"`.
   package func render(
     using format: FloatDisplayFormat = .default,
     with labelStyle: AbbreviableLabel.Style = .standard,
   ) -> String {
-    let effectiveFormat = formatOverride ?? format
-    let effectiveStyle = styleOverride ?? labelStyle
-
-    let label: String = labelPart(with: labelStyle)
-    let sep: String = separator.stringValue
-    
-    let value: String? = Self.valuePart(
-      for: self,
-      using: effectiveFormat,
-      with: effectiveStyle,
-    )
-
-    let result = [label, sep, value].compactMap { $0 }.joined()
-    return result
+    let parts = renderedParts(using: format, with: labelStyle)
+    return [parts.label, separator, parts.value].compactMap { $0 }.joined()
   }
 }

@@ -34,7 +34,7 @@ extension FloatComponentsLabeled {
   /// Renders with a preset and the `.standard` label style.
   public func displayString(_ preset: FloatDisplayPreset) -> String {
     render(
-      using: preset.format,
+      using: preset.displayFormat,
       with: preset.labelStyle,
     )
   }

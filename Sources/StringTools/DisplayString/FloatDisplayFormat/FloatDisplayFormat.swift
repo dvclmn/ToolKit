@@ -57,7 +57,7 @@ public struct FloatDisplayFormat: Equatable, Sendable {
 extension FloatDisplayFormat {
   /// Returns the format associated with a preset.
   public static func fromPreset(_ preset: FloatDisplayPreset) -> Self {
-    preset.format
+    preset.displayFormat
   }
 
   /// Returns a copy with an integer-length requirement.

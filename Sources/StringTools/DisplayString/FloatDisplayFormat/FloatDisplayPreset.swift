@@ -27,7 +27,7 @@ public enum FloatDisplayPreset: String, CaseIterable, Sendable {
   case percent
 
   /// The concrete format for the preset.
-  public var format: FloatDisplayFormat {
+  var displayFormat: FloatDisplayFormat {
     switch self {
       case .standard: .init()
       case .concise: .init(decimalPlaces: 0)

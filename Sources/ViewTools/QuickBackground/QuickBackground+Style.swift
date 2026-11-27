@@ -7,9 +7,11 @@
 
 import SwiftUI
 
-public enum QuickBackgroundStyle {
+public enum QuickBackgroundStyle: Sendable {
   case glass(GlassTypeCompatible?)
   case standard(tint: Color?)
+
+  public static let glassRegular: Self = .glass(.regular)
 }
 
 extension QuickBackgroundStyle {
@@ -19,4 +21,6 @@ extension QuickBackgroundStyle {
     }
     return nil
   }
+
+
 }

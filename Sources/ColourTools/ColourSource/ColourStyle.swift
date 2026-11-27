@@ -1,5 +1,5 @@
 //
-//  ColourStyle.swift
+//  ColourSource.swift
 //  VectorKit
 //
 //  Created by Dave Coleman on 8/7/2026.
@@ -8,7 +8,7 @@
 import SwiftUI
 
 // TODO: Can this produce a SwiftUI ShapeStyle?
-public enum ColourStyle: Sendable, Hashable, Codable {
+public enum ColourSource: Sendable, Hashable, Codable {
 
   case solid(ColourDescriptor)
 
@@ -24,10 +24,15 @@ public enum ColourStyle: Sendable, Hashable, Codable {
   )
 }
 
-extension ColourStyle {
-  //  public var colours: [Color] {
-  //    resolvedColours(fallback: .clear)
-  //  }
+extension ColourSource {
+
+  public var baseColour: RGBColour? {
+    switch self {
+      case .solid(let colour): colour.rgbColour
+      case .gradient(let colours): colours.first?.rgbColour
+      case .mix(let start, _, _): start.rgbColour
+    }
+  }
 
   public func resolvedColours(fallback: Color? = nil) -> [Color] {
     let colours: [Color]

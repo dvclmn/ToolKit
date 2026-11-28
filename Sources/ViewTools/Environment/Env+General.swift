@@ -30,14 +30,6 @@ extension EnvironmentValues {
   /// Intended as a synced counterpart to CanvasKit's `zoomLevel`
   @Entry public var viewScale: CGFloat = 1.0
 
-  /// Strokes
-//  @Entry public var strokeColour: AnyShapeStyle?
-//  @Entry public var strokeWeight: CGFloat?
-//  @Entry public var colourIntensity: Double?
-  @Entry public var emphasisShapeStyle: AnyShapeStyle?
-  @Entry public var emphasisColour: Color?
-  @Entry public var opacityDim: CGFloat?
-
   @Entry public var cornerRounding: CGFloat?
 
   /// Relating to SwiftUI's `backgroundExtensionEffect()` modifier

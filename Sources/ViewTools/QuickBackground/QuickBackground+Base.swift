@@ -19,11 +19,12 @@ struct QuickBackgroundBaseModifier<S: Shape>: ViewModifier {
       .clipShape(shape)
       .background {
         switch style {
-          case .standard(let tint):
+          case .standard(let tint, let strokeIntensity):
             QuickBackgroundStandardSurface(
               isEnabled: isEnabled,
               shape: shape,
               tint: tint,
+              strokeIntensity: strokeIntensity
             )
 
           case .glass:

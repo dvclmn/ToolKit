@@ -11,17 +11,15 @@ import SwiftUI
 /// Fallback background style for QuickBackground when liquid glass is not used
 struct QuickBackgroundStandardSurface<S: Shape>: View {
   @Environment(\.backgroundMaterial) private var backgroundMaterial
-  @Environment(\.strokeColour) private var strokeColour
-  @Environment(\.strokeWeight) private var strokeWeight
-  @Environment(\.colourIntensity) private var colourIntensity
 
   let isEnabled: Bool
   let shape: S
   let tint: AnyShapeStyle?
+  let strokeIntensity: CGFloat
 
   var body: some View {
     shape
-      .fill(backgroundColour.opacity(colourIntensity ?? 0.3))
+      .fill(backgroundColour.opacity(0.3))
       .fill(material)
       .stroke(
         LinearGradient.lightFalloff(
@@ -29,11 +27,11 @@ struct QuickBackgroundStandardSurface<S: Shape>: View {
           direction: .topLeading,
           falloffAmount: 0.9,
         ),
-        lineWidth: strokeWeight ?? 1,
+        lineWidth: 1,
       )
       .stroke(
-        strokeColour ?? AnyShapeStyle(Color.gray.opacity(0.08)),
-        lineWidth: strokeWeight ?? 1,
+        backgroundColour.opacity(strokeIntensity),
+        lineWidth: 1,
       )
   }
 }

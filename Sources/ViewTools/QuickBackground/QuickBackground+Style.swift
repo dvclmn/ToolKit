@@ -9,11 +9,11 @@ import SwiftUI
 
 public enum QuickBackgroundStyle: Sendable {
   case glass(GlassTypeCompatible?)
-  case standard(tint: AnyShapeStyle?)
+  case standard(
+    tint: AnyShapeStyle?,
+    strokeIntensity: CGFloat = 0.7
+  )
 
-  public static func standard(colour tintColour: Color?) -> Self {
-    .standard(tint: .init(tintColour))
-  }
   public static let glassRegular: Self = .glass(.regular)
 }
 

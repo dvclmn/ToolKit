@@ -17,10 +17,10 @@ public struct BaseGroupBoxStyle: GroupBoxStyle {
       configuration.content
         .quickBackground(
           shape: .rounded,
-          style: .standard(tint: isProminent ? .init(.accentColor) : nil)
+          style: .standard(tint: .init(Color.accentColor.opacity(isProminent ? 0.2 : 0.1)))
         )
 //        .quickBackground(tint: isProminent ? .accentColor : nil)
-        .environment(\.colourIntensity, isProminent ? 0.2 : 0.1)
+//        .environment(\.colourIntensity, isProminent ? 0.2 : 0.1)
     }
   }
 }

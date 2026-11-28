@@ -17,7 +17,7 @@ struct QuickBackgroundStandardSurface<S: Shape>: View {
 
   let isEnabled: Bool
   let shape: S
-  let tint: Color?
+  let tint: AnyShapeStyle?
 
   var body: some View {
     shape
@@ -39,7 +39,7 @@ struct QuickBackgroundStandardSurface<S: Shape>: View {
 }
 
 extension QuickBackgroundStandardSurface {
-  private var backgroundColour: Color {
+  private var backgroundColour: AnyShapeStyle {
     tint ?? .clear
   }
 

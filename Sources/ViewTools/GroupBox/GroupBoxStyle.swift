@@ -17,7 +17,7 @@ public struct BaseGroupBoxStyle: GroupBoxStyle {
       configuration.content
         .quickBackground(
           shape: .rounded,
-          style: .standard(tint: isProminent ? .accentColor : nil)
+          style: .standard(tint: isProminent ? .init(.accentColor) : nil)
         )
 //        .quickBackground(tint: isProminent ? .accentColor : nil)
         .environment(\.colourIntensity, isProminent ? 0.2 : 0.1)

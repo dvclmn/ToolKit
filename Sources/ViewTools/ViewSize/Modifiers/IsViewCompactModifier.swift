@@ -42,7 +42,7 @@ extension IsViewCompactModifier {
       Text("Size: " + "\(isCompact ? "Compact" : "Normal")")
         .font(.caption)
         .foregroundStyle(.quaternary)
-        .weightedPadding(Styles.sizeNano, horizontalBias: 2.4)
+        .weightedPadding(Styles.sizeNano, horizontal: 2.4)
         .padding(Styles.sizeTiny)
         .allowsHitTesting(false)
     }

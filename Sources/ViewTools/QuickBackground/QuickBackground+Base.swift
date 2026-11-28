@@ -20,7 +20,7 @@ struct QuickBackgroundBaseModifier<S: Shape>: ViewModifier {
       .background {
         switch style {
           case .standard(let tint):
-            QuickBackgroundSurface(
+            QuickBackgroundStandardSurface(
               isEnabled: isEnabled,
               shape: shape,
               tint: tint,

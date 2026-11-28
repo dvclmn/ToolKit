@@ -1,5 +1,5 @@
 //
-//  QuickBackgroundSurface.swift
+//  QuickBackgroundStandardSurface.swift
 //  ToolKit
 //
 //  Created by Dave Coleman on 9/7/2026.
@@ -9,7 +9,7 @@ import CoreTools
 import SwiftUI
 
 /// Fallback background style for QuickBackground when liquid glass is not used
-struct QuickBackgroundSurface<S: Shape>: View {
+struct QuickBackgroundStandardSurface<S: Shape>: View {
   @Environment(\.backgroundMaterial) private var backgroundMaterial
   @Environment(\.strokeColour) private var strokeColour
   @Environment(\.strokeWeight) private var strokeWeight
@@ -38,7 +38,7 @@ struct QuickBackgroundSurface<S: Shape>: View {
   }
 }
 
-extension QuickBackgroundSurface {
+extension QuickBackgroundStandardSurface {
   private var backgroundColour: Color {
     tint ?? .clear
   }

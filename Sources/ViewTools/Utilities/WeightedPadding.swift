@@ -8,12 +8,15 @@
 import SwiftUI
 
 public struct WeightedPaddingModifier: ViewModifier {
-  @Environment(\.horizontalBias) private var horizontalBias
-  @Environment(\.opticalCentreBias) private var opticalCentreBias
 
   let padding: CGFloat
-  let horizontalBiasOverride: CGFloat?  // Increase to add width
-  let opticalCentreBiasOverride: CGFloat?  // Increase to shift content upward
+
+  /// Increase to add width, keeping height the same
+  let biasFactorHorizontal: CGFloat?
+
+  /// Increase to shift content upward
+  let biasFactorVertical: CGFloat?
+
   let excludedEdge: Edge?
 
   public func body(content: Content) -> some View {
@@ -35,14 +38,14 @@ extension WeightedPaddingModifier {
     )
   {
 
-    let biasH = 1.0 + (horizontalBiasOverride ?? horizontalBias ?? .zero)
-    let biasCentre = 1.0 + (opticalCentreBiasOverride ?? opticalCentreBias ?? .zero)
+    let biasH = 1.0 + (biasFactorHorizontal ?? .zero)
+    let biasV = 1.0 + (biasFactorVertical ?? .zero)
 
     /// Calculate vertical padding with optical centre bias.
     /// Increasing opticalCentreBias increases bottom padding and decreases top padding,
     /// shifting content upward.
-    let paddingTop = max(0, padding / biasCentre)
-    let paddingBottom = max(0, padding * biasCentre)
+    let paddingTop = max(0, padding / biasV)
+    let paddingBottom = max(0, padding * biasV)
 
     /// Calculate horizontal padding with direct bias multiplier
     let paddingH = max(0, padding * biasH)
@@ -52,18 +55,11 @@ extension WeightedPaddingModifier {
       return (paddingTop, paddingBottom, paddingH, paddingH)
     }
 
-    switch excludedEdge {
-      case .top:
-        return (nil, paddingBottom, paddingH, paddingH)
-
-      case .bottom:
-        return (paddingTop, nil, paddingH, paddingH)
-
-      case .leading:
-        return (paddingTop, paddingBottom, nil, paddingH)
-
-      case .trailing:
-        return (paddingTop, paddingBottom, paddingH, nil)
+    return switch excludedEdge {
+      case .top: (nil, paddingBottom, paddingH, paddingH)
+      case .bottom: (paddingTop, nil, paddingH, paddingH)
+      case .leading: (paddingTop, paddingBottom, nil, paddingH)
+      case .trailing: (paddingTop, paddingBottom, paddingH, nil)
     }
   }
 }
@@ -71,15 +67,15 @@ extension WeightedPaddingModifier {
 extension View {
   public func weightedPadding(
     _ padding: CGFloat,
-    horizontalBias horizontalBiasOverride: CGFloat? = nil,
-    opticalCentreBias opticalCentreBiasOverride: CGFloat = 0.2,
+    horizontal biasHorizontal: CGFloat? = 0.6,
+    vertical biasVertical: CGFloat? = 0.1,
     excludedEdge: Edge? = nil,
   ) -> some View {
     self.modifier(
       WeightedPaddingModifier(
         padding: padding,
-        horizontalBiasOverride: horizontalBiasOverride,
-        opticalCentreBiasOverride: opticalCentreBiasOverride,
+        biasFactorHorizontal: biasHorizontal,
+        biasFactorVertical: biasVertical,
         excludedEdge: excludedEdge,
       )
     )

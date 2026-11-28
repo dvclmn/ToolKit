@@ -20,7 +20,7 @@ extension View {
       QuickRoundedRectangularBackgroundModifier(
         isEnabled: isEnabled,
         shape: shape,
-        style: style
+        style: style,
       )
     )
   }
@@ -35,10 +35,10 @@ extension View {
     isEnabled: Bool = true,
   ) -> some View {
     self.modifier(
-      QuickShapeBackgroundModifier(
+      QuickBackgroundBaseModifier(
         isEnabled: isEnabled,
         shape: shape,
-        style: style
+        style: style,
       )
     )
   }

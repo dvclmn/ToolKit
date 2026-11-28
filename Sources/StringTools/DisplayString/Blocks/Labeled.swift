@@ -39,11 +39,11 @@ public struct Labeled: Sendable {
 
   init(
     label: AbbreviableLabel,
+    icon: IconLiteral? = nil,
     value: DisplayFragment?,
     separator: String = ": ",
     formatOverride: FloatDisplayFormat? = nil,
     styleOverride: AbbreviableLabel.Style? = nil,
-    icon: IconLiteral? = nil,
   ) {
     self.label = label
     self.icon = icon
@@ -83,23 +83,29 @@ extension Labeled {
     separator: String = ": ",
     format: FloatDisplayFormat? = nil,
   ) {
-    self.init(label, value: value, icon: nil, separator: separator, format: format)
+    self.init(
+      label,
+      icon: nil,
+      value: value,
+      separator: separator,
+      format: format
+    )
   }
 
   /// Creates a labelled value with an icon for compatible view renderers.
   public init(
     _ label: String,
-    value: Any?,
     icon: IconLiteral?,
+    value: Any?,
     separator: String = ": ",
     format: FloatDisplayFormat? = nil,
   ) {
     self.init(
       label: AbbreviableLabel(label),
+      icon: icon,
       value: DisplayFragment.make(from: value),
       separator: separator,
       formatOverride: format,
-      icon: icon,
     )
   }
 }

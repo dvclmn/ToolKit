@@ -46,6 +46,11 @@ extension DisplayStringBuilder {
     [.labeled(value)]
   }
 
+  /// Inserts a group's blocks at the group's position.
+  public static func buildExpression(_ value: DisplayGroup) -> [DisplayBlock] {
+    value.blocks
+  }
+
   /// Adds support for an ``Indented`` block.
   public static func buildExpression(_ value: Indented) -> [DisplayBlock] {
     [.indented(value)]

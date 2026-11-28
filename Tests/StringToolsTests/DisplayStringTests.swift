@@ -10,6 +10,43 @@ import StringTools
 import Testing
 
 struct DisplayStringTests {
+  @Test func displayGroupFlattensAndAppliesLabelDefaults() throws {
+    @DisplayStringBuilder var blocks: [DisplayBlock] {
+      DisplayGroup {
+        Labeled("Zoom", icon: .symbol("plus.magnifyingglass"), value: "75%")
+        Labeled("Dimensions", value: "120 x 80")
+        Labeled("Selection", value: "2 layers").labelDisplay(.titleOnly)
+        DisplayGroup {
+          Labeled("Layers", value: 3)
+        }
+        .labelDisplay(.titleAndIcon)
+        Indented("Details", indentation: 4) {
+          Labeled("Format", value: "PNG")
+        }
+      }
+      .labelDisplay(.titleOnly)
+      .labelDisplay(.iconOnly)
+      Labeled("Strokes", value: 42)
+    }
+
+    let labels = blocks.compactMap { block -> Labeled? in
+      if case .labeled(let label) = block { label } else { nil }
+    }
+    #expect(labels.map(\.labelDisplayOverride) == [.iconOnly, .iconOnly, .titleOnly, .titleAndIcon, nil])
+    #expect(labels.first?.icon == .symbol("plus.magnifyingglass"))
+    #expect(blocks.renderedBlocks().prefix(2) == ["Zoom: 75%", "Dimensions: 120 x 80"])
+
+    guard case .indented(let section) = try #require(blocks.dropLast().last),
+      case .labeled(let label) = try #require(section.content.first)
+    else {
+      Issue.record("Expected Details to keep its nested label")
+      return
+    }
+    #expect(section.title == "Details")
+    #expect(section.indentation == 4)
+    #expect(label.labelDisplayOverride == .iconOnly)
+  }
+
   @Test func scalarFragmentsRetainPrecisionThroughTypeErasure() {
     let format = FloatDisplayFormat(decimalPlaces: 1)
     let point = CGPoint(x: 1.125, y: 2.875)

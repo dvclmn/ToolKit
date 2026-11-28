@@ -34,12 +34,13 @@ extension AbbreviableLabel: ExpressibleByStringLiteral {
 
 extension AbbreviableLabel {
 
-  /// Returns the label text for the given display style, or `nil` for `.none`.
+  /// Returns the label text for the given style, or an empty string for `.omitted`.
   public func abbreviableLabelText(with style: Self.Style) -> String {
     switch style {
       case .standard: label
       // Fall back to the standard label if no abbreviated label was supplied.
       case .abbreviated: abbreviated ?? label
+      case .omitted: ""
     }
   }
 }

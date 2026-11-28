@@ -125,13 +125,16 @@ extension Labeled {
 }
 
 extension Labeled {
-  /// Renders `"<label><separator><value>"`, e.g. `"W 260"`.
+  /// Renders the label, separator and value, or just the value with `.omitted`.
   package func render(
     using format: FloatDisplayFormat = .default,
     with labelStyle: AbbreviableLabel.Style = .standard,
     delimiter: String = ", ",
   ) -> String {
     let parts = renderedParts(using: format, with: labelStyle, delimiter: delimiter)
+    if labelStyle == .omitted {
+      return parts.value ?? ""
+    }
     return [parts.label, separator, parts.value].compactMap { $0 }.joined()
   }
 }

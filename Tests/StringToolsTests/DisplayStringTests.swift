@@ -29,4 +29,18 @@ struct DisplayStringTests {
     let indented = DisplayBlock.indented(Indented { pair })
     #expect(indented.displayString(using: format, labels: .abbreviated, delimiter: " × ").contains(expected))
   }
+
+  @Test(arguments: [" x ", "x"])
+  func sizeCanOmitComponentLabelsAndTheirSeparators(_ delimiter: String) {
+    let format = FloatDisplayFormat.fromPreset(.concise)
+    let size = CGSize(width: 300, height: 400)
+    let width = size.width.displayString(using: format)
+    let height = size.height.displayString(using: format)
+    let dimensions = size.displayString(using: format, labels: .omitted, delimiter: delimiter)
+    #expect(dimensions == width + delimiter + height)
+
+    let pair = Labeled("Dimensions", value: size, separator: " ").labelStyle(.omitted)
+    let block = DisplayBlock.labeled(pair)
+    #expect(block.displayString(using: format, labels: .standard, delimiter: delimiter) == "Dimensions " + dimensions)
+  }
 }

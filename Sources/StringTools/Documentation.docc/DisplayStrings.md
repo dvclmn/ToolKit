@@ -30,6 +30,16 @@ size.displayString(using: .init(decimalPlaces: 1), labels: .abbreviated, delimit
 // W: 120.0 × H: 80.0 in an English locale
 ```
 
+Pass `labels: .omitted` to render just the component values. The delimiter still joins the components, so use `" x "` for spaced dimensions or `"x"` for compact dimensions. A surrounding ``Labeled`` can supply a title for the result.
+
+```swift
+let dimensions = size.displayString(using: .fromPreset(.concise), labels: .omitted, delimiter: " x ")
+let output = DisplayString {
+  Labeled("Dimensions", value: dimensions, separator: " ")
+}
+// Dimensions 120 x 80 in an English locale
+```
+
 ## Percentages
 
 Use `value.displayString(.percent)` for a ratio. With an English locale, `0.5` renders as `50%`, `1.0` as `100%`, and `2.0` as `200%`. Foundation supplies the locale's number formatting and percent sign placement. The preset shows up to two fractional digits and omits trailing zeroes.

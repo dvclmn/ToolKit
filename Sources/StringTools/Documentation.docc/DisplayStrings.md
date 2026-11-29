@@ -40,6 +40,8 @@ let output = DisplayString {
 // Dimensions 120 x 80 in an English locale
 ```
 
+`CGSize.attributedDisplayString(using:labels:delimiter:)` takes the same options and marks the inserted delimiter with ``DisplayRole/componentDelimiter``. Pass the attributed result to ``Labeled`` to give a view renderer access to the role. A plain-text renderer uses the characters of the same value.
+
 ## Percentages
 
 Use `value.displayString(.percent)` for a ratio. With an English locale, `0.5` renders as `50%`, `1.0` as `100%`, and `2.0` as `200%`. Foundation supplies the locale's number formatting and percent sign placement. The preset shows up to two fractional digits and omits trailing zeroes.

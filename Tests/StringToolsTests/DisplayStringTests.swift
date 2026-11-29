@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import StringTools
+@_spi(Internal) import StringTools
 import Testing
 
 struct DisplayStringTests {
@@ -79,5 +79,27 @@ struct DisplayStringTests {
     let pair = Labeled("Dimensions", value: size, separator: " ").labelStyle(.omitted)
     let block = DisplayBlock.labeled(pair)
     #expect(block.displayString(using: format, labels: .standard, delimiter: delimiter) == "Dimensions " + dimensions)
+  }
+
+  @Test(arguments: [" x ", "×", "0", ""])
+  func attributedDimensionsTagOnlyTheInsertedDelimiter(_ delimiter: String) {
+    let format = FloatDisplayFormat.fromPreset(.concise)
+    let size = CGSize(width: 300, height: 400)
+    let attributed = size.attributedDisplayString(using: format, labels: .omitted, delimiter: delimiter)
+    let plain = size.displayString(using: format, labels: .omitted, delimiter: delimiter)
+    let taggedRuns = attributed.runs.compactMap { run -> String? in
+      guard run[DisplayRoleAttribute.self] == .componentDelimiter else { return nil }
+      return String(attributed[run.range].characters)
+    }
+
+    #expect(String(attributed.characters) == plain)
+    #expect(taggedRuns == (delimiter.isEmpty ? [] : [delimiter]))
+
+    let pair = Labeled("Dimensions", value: attributed)
+    #expect(pair.renderedAttributedParts().value == attributed)
+    #expect(pair.renderedParts().value == plain)
+
+    let nested = Labeled("Dimensions", value: size, format: format).labelStyle(.omitted)
+    #expect(nested.renderedAttributedParts(delimiter: delimiter).value == attributed)
   }
 }

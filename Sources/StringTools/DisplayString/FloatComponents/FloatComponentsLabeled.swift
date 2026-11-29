@@ -13,13 +13,16 @@ package protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPrese
 }
 
 extension FloatComponentsLabeled {
-  package func render(
+  package func renderAttributed(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,
-  ) -> String {
-    components
-      .map { $0.render(using: format, with: labelStyle, delimiter: delimiter) }
-      .joined(separator: delimiter)
+  ) -> AttributedString {
+    var separator = AttributedString(delimiter)
+    separator[DisplayRoleAttribute.self] = .componentDelimiter
+
+    return components
+      .map { $0.renderAttributed(using: format, with: labelStyle, delimiter: delimiter) }
+      .joined(separator: separator)
   }
 }

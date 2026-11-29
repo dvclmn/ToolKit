@@ -6,6 +6,7 @@
 //
 
 import CoreTools
+import Foundation
 
 /// A labelled value that can be wrapped in a display block or used as a numeric
 /// component of a composite value such as a size.
@@ -119,9 +120,19 @@ extension Labeled {
     with labelStyle: AbbreviableLabel.Style = .standard,
     delimiter: String = ", ",
   ) -> (label: String, value: String?) {
+    let parts = renderedAttributedParts(using: format, with: labelStyle, delimiter: delimiter)
+    return (parts.label, parts.value.map { String($0.characters) })
+  }
+
+  /// Renders the label and optional value while preserving the value's attributes.
+  @_spi(Internal) public func renderedAttributedParts(
+    using format: FloatDisplayFormat = .default,
+    with labelStyle: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> (label: String, value: AttributedString?) {
     (
       label: label.abbreviableLabelText(with: labelStyle),
-      value: value?.render(
+      value: value?.renderAttributed(
         using: formatOverride ?? format,
         with: styleOverride ?? labelStyle,
         delimiter: delimiter,
@@ -137,10 +148,22 @@ extension Labeled {
     with labelStyle: AbbreviableLabel.Style = .standard,
     delimiter: String = ", ",
   ) -> String {
-    let parts = renderedParts(using: format, with: labelStyle, delimiter: delimiter)
+    String(renderAttributed(using: format, with: labelStyle, delimiter: delimiter).characters)
+  }
+
+  func renderAttributed(
+    using format: FloatDisplayFormat,
+    with labelStyle: AbbreviableLabel.Style,
+    delimiter: String,
+  ) -> AttributedString {
+    let parts = renderedAttributedParts(using: format, with: labelStyle, delimiter: delimiter)
     if labelStyle == .omitted {
-      return parts.value ?? ""
+      return parts.value ?? AttributedString()
     }
-    return [parts.label, separator, parts.value].compactMap { $0 }.joined()
+    var result = AttributedString(parts.label + separator)
+    if let value = parts.value {
+      result.append(value)
+    }
+    return result
   }
 }

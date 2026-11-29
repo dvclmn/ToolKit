@@ -4,6 +4,8 @@
 //
 //  Created by Dave Coleman on 14/4/2026.
 //
+import Foundation
+
 /// A value used as the content of a text block or as the value in a labelled pair.
 /// It can render to one or more lines.
 ///
@@ -11,26 +13,26 @@
 /// ``FloatDisplayFormat``, label style, and delimiter. This lets
 /// ``DisplayBlock`` and ``Labeled`` keep a single value type instead of carrying
 /// generic parameters through the display-string tree.
-public struct DisplayFragment: Sendable {
-  private let _render: @Sendable (FloatDisplayFormat, AbbreviableLabel.Style, String) -> String
+public struct DisplayFragment: DisplayFragmentRenderable {
+  private let _render: @Sendable (FloatDisplayFormat, AbbreviableLabel.Style, String) -> AttributedString
 
   /// Wraps a renderable value.
   init<R: DisplayFragmentRenderable>(_ base: R) {
     self._render = { format, style, delimiter in
-      base.render(using: format, with: style, delimiter: delimiter)
+      base.renderAttributed(using: format, with: style, delimiter: delimiter)
     }
   }
 
   init(_ scalar: some FloatFormattable) {
-    _render = { format, _, _ in scalar.displayString(using: format) }
+    _render = { format, _, _ in AttributedString(scalar.displayString(using: format)) }
   }
 
   /// Renders the stored value using the supplied formatting context.
-  func render(
+  @_spi(Internal) public func renderAttributed(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,
-  ) -> String {
+  ) -> AttributedString {
     _render(format, labelStyle, delimiter)
   }
 }

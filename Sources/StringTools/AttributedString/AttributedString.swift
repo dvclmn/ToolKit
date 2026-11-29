@@ -51,16 +51,15 @@ extension AttributedString {
 }
 
 extension Array where Element == AttributedString {
-  /// Joins attributed strings with an attributed separator.
+  /// Joins attributed strings with a plain-text separator.
   public func joined(_ separator: String = "") -> AttributedString {
-    guard !isEmpty else { return AttributedString() }
+    joined(separator: AttributedString(separator))
+  }
 
-    // Pre-create separator once to avoid repeated initialisation.
-    let separatorAttr = AttributedString(separator)
-
-    // Use reduce(into:) for in-place mutation.
-    return dropFirst().reduce(into: self[0]) { result, element in
-      result.append(separatorAttr)
+  func joined(separator: AttributedString) -> AttributedString {
+    guard let first else { return AttributedString() }
+    return dropFirst().reduce(into: first) { result, element in
+      result.append(separator)
       result.append(element)
     }
   }

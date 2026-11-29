@@ -44,6 +44,15 @@ extension CGSize: FloatComponentsLabeled {
     render(using: format, with: labels, delimiter: delimiter)
   }
 
+  /// Formats the size and marks the delimiter with the component delimiter role.
+  public func attributedDisplayString(
+    using format: FloatDisplayFormat,
+    labels: AbbreviableLabel.Style = .standard,
+    delimiter: String = ", ",
+  ) -> AttributedString {
+    renderAttributed(using: format, with: labels, delimiter: delimiter)
+  }
+
   package var components: [Labeled] {
     [
       .init(

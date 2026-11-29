@@ -21,21 +21,21 @@ extension DisplayBlock {
   /// Renders the block using the supplied formatting context.
   public func displayString(
     using format: FloatDisplayFormat,
-    labels labelStyle: AbbreviableLabel.Style,
+    labels inheritedLabelStyle: AbbreviableLabel.Style,
     delimiter: String = ", ",
   ) -> String {
     switch self {
       case .text(let fragment):
-        fragment.render(using: format, with: labelStyle, delimiter: delimiter)
+        fragment.render(using: format, with: inheritedLabelStyle, delimiter: delimiter)
 
       case .labeled(let label):
-        label.render(using: format, with: labelStyle, delimiter: delimiter)
+        label.render(using: format, with: inheritedLabelStyle, delimiter: delimiter)
 
       case .divider(let text):
         text.value
 
       case .indented(let indented):
-        indented.render(using: format, with: labelStyle, delimiter: delimiter)
+        indented.render(using: format, with: inheritedLabelStyle, delimiter: delimiter)
     }
   }
 }

@@ -19,11 +19,9 @@ extension Labeled {
   }
 
   /// Returns a copy whose nested labelled values use the supplied label style.
-  public func labelStyle(
-    _ style: AbbreviableLabel.Style
-  ) -> Self {
+  public func componentLabelStyle(_ style: AbbreviableLabel.Style) -> Self {
     var result = self
-    result.styleOverride = style
+    result.componentLabelStyleOverride = style
     return result
   }
 

@@ -36,7 +36,7 @@ extension Indented {
 
   func render(
     using format: FloatDisplayFormat,
-    with labelStyle: AbbreviableLabel.Style = .standard,
+    with inheritedLabelStyle: AbbreviableLabel.Style,
     delimiter: String,
   ) -> String {
 
@@ -44,7 +44,11 @@ extension Indented {
       content.isEmpty
       ? ["(No items)"]
       : content.map {
-        $0.displayString(using: format, labels: labelStyle, delimiter: delimiter)
+        $0.displayString(
+          using: format,
+          labels: inheritedLabelStyle,
+          delimiter: delimiter
+        )
       }
 
     let renderer = LineRenderer(displayStyle: displayStyle, indentation: indentation)

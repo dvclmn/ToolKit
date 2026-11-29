@@ -18,8 +18,8 @@ public struct DisplayFragment: DisplayFragmentRenderable {
 
   /// Wraps a renderable value.
   private init<R: DisplayFragmentRenderable>(_ base: R) {
-    self._render = { format, style, delimiter in
-      base.renderAttributed(using: format, with: style, delimiter: delimiter)
+    self._render = { format, inheritedLabelStyle, delimiter in
+      base.renderAttributed(using: format, with: inheritedLabelStyle, delimiter: delimiter)
     }
   }
 
@@ -30,10 +30,10 @@ public struct DisplayFragment: DisplayFragmentRenderable {
   /// Renders the stored value using the supplied formatting context.
   @_spi(Internal) public func renderAttributed(
     using format: FloatDisplayFormat,
-    with labelStyle: AbbreviableLabel.Style,
+    with inheritedLabelStyle: AbbreviableLabel.Style,
     delimiter: String,
   ) -> AttributedString {
-    _render(format, labelStyle, delimiter)
+    _render(format, inheritedLabelStyle, delimiter)
   }
 }
 

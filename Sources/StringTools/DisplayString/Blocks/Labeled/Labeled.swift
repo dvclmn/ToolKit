@@ -41,7 +41,7 @@ public struct Labeled: Sendable {
   public let formatOverride: FloatDisplayFormat?
 
   /// The label style inherited by components inside the value. The enclosing renderer styles the outer label.
-  public var styleOverride: AbbreviableLabel.Style?
+  public var componentLabelStyleOverride: AbbreviableLabel.Style?
 
   init(
     label: AbbreviableLabel,
@@ -49,7 +49,7 @@ public struct Labeled: Sendable {
     value: DisplayFragment?,
     separator: String = ": ",
     formatOverride: FloatDisplayFormat? = nil,
-    styleOverride: AbbreviableLabel.Style? = nil,
+    componentLabelStyleOverride: AbbreviableLabel.Style? = nil,
   ) {
     self.label = label
     self.icon = icon
@@ -57,7 +57,7 @@ public struct Labeled: Sendable {
     self.separator = separator
     self.value = value
     self.formatOverride = formatOverride
-    self.styleOverride = styleOverride
+    self.componentLabelStyleOverride = componentLabelStyleOverride
   }
 }
 

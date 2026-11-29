@@ -15,14 +15,14 @@ protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPresetRendera
 extension FloatComponentsLabeled {
   func renderAttributed(
     using format: FloatDisplayFormat,
-    with labelStyle: AbbreviableLabel.Style,
+    with inheritedLabelStyle: AbbreviableLabel.Style,
     delimiter: String,
   ) -> AttributedString {
     var separator = AttributedString(delimiter)
     separator[DisplayRoleAttribute.self] = .componentDelimiter
 
     return components
-      .map { $0.renderAttributed(using: format, with: labelStyle, delimiter: delimiter) }
+      .map { $0.renderAttributed(using: format, with: inheritedLabelStyle, delimiter: delimiter) }
       .joined(separator: separator)
   }
 }

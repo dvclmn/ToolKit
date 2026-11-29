@@ -24,28 +24,6 @@ extension UnitPoint: AxisKeyPathWritable {
   public static var secondaryWritableKey: WritableKeyPath<Self, CGFloat> { \.y }
 }
 
-extension UnitPoint: FloatComponentsLabeled {
-  public func displayString(_ preset: FloatDisplayPreset) -> String {
-    displayString(using: .fromPreset(preset), labels: preset.labelStyle)
-  }
-
-  /// Formats each value and joins the labelled components with the delimiter.
-  public func displayString(
-    using format: FloatDisplayFormat,
-    labels: AbbreviableLabel.Style = .standard,
-    delimiter: String = ", ",
-  ) -> String {
-    render(using: format, with: labels, delimiter: delimiter)
-  }
-
-  package var components: [Labeled] {
-    [
-      .init("X", value: x),
-      .init("Y", value: y),
-    ]
-  }
-}
-
 extension UnitPoint {
 
   @available(*, deprecated, renamed: "displayName")

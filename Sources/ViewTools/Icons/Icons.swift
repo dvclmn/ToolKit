@@ -201,6 +201,9 @@ extension Icons {
   public static let zoom = Self.search
   public static let checklist = Self.todo
   public static let wavesAlt = Self.gradient
+  public static let squiggle = Self.scribbleMono
+  public static let drawing = Self.scribbleMono
+  public static let stroke = Self.scribbleMono
 
 }
 

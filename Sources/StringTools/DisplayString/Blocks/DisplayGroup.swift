@@ -13,6 +13,7 @@ import CoreTools
 public struct DisplayGroup: Sendable {
   private let content: [DisplayBlock]
   private var labelDisplayOverride: LabelDisplay?
+  private var hidesLabels = false
 
   public init(@DisplayStringBuilder content: () -> [DisplayBlock]) {
     self.content = content()
@@ -27,17 +28,28 @@ public struct DisplayGroup: Sendable {
     return result
   }
 
+  /// Hides the labels and icons of labelled blocks in this group.
+  public func labelsHidden() -> Self {
+    var result = self
+    result.hidesLabels = true
+    return result
+  }
+
   var blocks: [DisplayBlock] {
-    guard let labelDisplayOverride else { return content }
-    return content.map { $0.withDefaultLabelDisplay(labelDisplayOverride) }
+    guard labelDisplayOverride != nil || hidesLabels else { return content }
+    return content.map { $0.applyingLabelPreferences(labelDisplayOverride, hidesLabels: hidesLabels) }
   }
 }
 
 private extension DisplayBlock {
-  func withDefaultLabelDisplay(_ display: LabelDisplay) -> Self {
+  func applyingLabelPreferences(_ display: LabelDisplay?, hidesLabels: Bool) -> Self {
     switch self {
-      case .labeled(let label) where label.labelDisplayOverride == nil:
-        return .labeled(label.labelDisplay(display))
+      case .labeled(var label):
+        if let display, label.labelDisplayOverride == nil {
+          label = label.labelDisplay(display)
+        }
+        return .labeled(hidesLabels ? label.labelsHidden() : label)
+
       case .indented(let section):
         return .indented(
           Indented(
@@ -45,11 +57,11 @@ private extension DisplayBlock {
             displayStyle: section.displayStyle,
             indentation: section.indentation,
           ) {
-            section.content.map { $0.withDefaultLabelDisplay(display) }
+            section.content.map { $0.applyingLabelPreferences(display, hidesLabels: hidesLabels) }
           }
         )
-      default:
-        return self
+
+      default: return self
     }
   }
 }

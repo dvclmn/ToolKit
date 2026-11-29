@@ -10,6 +10,58 @@ import Foundation
 import Testing
 
 struct DisplayStringTests {
+  @Test func hidingAnOuterLabelPreservesTheLabelMetadataAndValueComponents() {
+    let size = CGSize(width: 300, height: 400)
+    let format = FloatDisplayFormat.fromPreset(.concise)
+    let value = size.attributedDisplayString(using: format, delimiter: " x ")
+    let dimensions = Labeled("Dimensions", icon: .symbol("ruler"), value: value)
+    let hidden = dimensions.labelsHidden()
+
+    #expect(hidden.labelIsHidden)
+    #expect(hidden.icon == dimensions.icon)
+    #expect(hidden.renderedAttributedParts().label == "Dimensions")
+    #expect(hidden.renderedAttributedParts().value == value)
+    #expect(DisplayBlock.labeled(hidden).displayString(using: format, labels: .standard) == String(value.characters))
+
+    let rawSize = Labeled("Dimensions", value: size).labelsHidden()
+    let expected = size.displayString(using: format, delimiter: " x ")
+    #expect(DisplayBlock.labeled(rawSize).displayString(using: format, labels: .standard, delimiter: " x ") == expected)
+  }
+
+  @Test(arguments: [false, true])
+  func hidingGroupLabelsReachesIndentedChildrenAndKeepsDisplayPreferences(setsLabelDisplay: Bool) throws {
+    let group = DisplayGroup {
+      Labeled("Dimensions", value: "300 x 400")
+      Indented("Details") {
+        Labeled("Format", value: "PNG").labelDisplay(.titleOnly)
+      }
+    }
+    .labelsHidden()
+
+    @DisplayStringBuilder var blocks: [DisplayBlock] {
+      if setsLabelDisplay {
+        group.labelDisplay(.iconOnly)
+      } else {
+        group
+      }
+      Labeled("Layers", value: "2")
+    }
+
+    #expect(blocks.renderedBlocks().first == "300 x 400")
+    #expect(blocks.renderedBlocks().last == "Layers: 2")
+    guard case .labeled(let dimensions) = try #require(blocks.first),
+      case .indented(let section) = try #require(blocks.dropFirst().first),
+      case .labeled(let format) = try #require(section.content.first)
+    else {
+      Issue.record("Expected dimensions and an indented format")
+      return
+    }
+    #expect(dimensions.labelDisplayOverride == (setsLabelDisplay ? .iconOnly : nil))
+    #expect(format.labelIsHidden)
+    #expect(format.labelDisplayOverride == .titleOnly)
+    #expect(section.content.renderedBlocks() == ["PNG"])
+  }
+
   @Test func displayGroupFlattensAndAppliesLabelDefaults() throws {
     @DisplayStringBuilder var blocks: [DisplayBlock] {
       DisplayGroup {

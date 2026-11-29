@@ -1,5 +1,5 @@
 //
-//  LabeledModifiers.swift
+//  Labeled+Modifiers.swift
 //  ToolKit
 //
 //  Created by Dave Coleman on 14/4/2026.
@@ -24,6 +24,13 @@ extension Labeled {
   ) -> Self {
     var result = self
     result.styleOverride = style
+    return result
+  }
+
+  /// Hides this label and icon while retaining the label text for accessibility.
+  public func labelsHidden() -> Self {
+    var result = self
+    result.labelIsHidden = true
     return result
   }
 }

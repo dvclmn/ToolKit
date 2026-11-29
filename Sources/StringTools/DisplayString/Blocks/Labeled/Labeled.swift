@@ -24,6 +24,9 @@ public struct Labeled: Sendable {
   /// A preferred visual presentation for renderers that support label display.
   public internal(set) var labelDisplayOverride: LabelDisplay?
 
+  /// Whether renderers should hide the label and icon while retaining their metadata.
+  @_spi(Internal) public internal(set) var labelIsHidden = false
+
   /// The label displayed before the value.
   @available(*, deprecated, renamed: "label")
   public var key: AbbreviableLabel { label }
@@ -108,62 +111,5 @@ extension Labeled {
       separator: separator,
       formatOverride: format,
     )
-  }
-}
-
-// MARK: - Rendering
-
-extension Labeled {
-  /// Renders the label and optional value separately for structured renderers.
-  @_spi(Internal) public func renderedParts(
-    using format: FloatDisplayFormat = .default,
-    with labelStyle: AbbreviableLabel.Style = .standard,
-    delimiter: String = ", ",
-  ) -> (label: String, value: String?) {
-    let parts = renderedAttributedParts(using: format, with: labelStyle, delimiter: delimiter)
-    return (parts.label, parts.value.map { String($0.characters) })
-  }
-
-  /// Renders the label and optional value while preserving the value's attributes.
-  @_spi(Internal) public func renderedAttributedParts(
-    using format: FloatDisplayFormat = .default,
-    with labelStyle: AbbreviableLabel.Style = .standard,
-    delimiter: String = ", ",
-  ) -> (label: String, value: AttributedString?) {
-    (
-      label: label.abbreviableLabelText(with: labelStyle),
-      value: value?.renderAttributed(
-        using: formatOverride ?? format,
-        with: styleOverride ?? labelStyle,
-        delimiter: delimiter,
-      ),
-    )
-  }
-}
-
-extension Labeled {
-  /// Renders the label, separator and value, or just the value with `.omitted`.
-  package func render(
-    using format: FloatDisplayFormat = .default,
-    with labelStyle: AbbreviableLabel.Style = .standard,
-    delimiter: String = ", ",
-  ) -> String {
-    String(renderAttributed(using: format, with: labelStyle, delimiter: delimiter).characters)
-  }
-
-  func renderAttributed(
-    using format: FloatDisplayFormat,
-    with labelStyle: AbbreviableLabel.Style,
-    delimiter: String,
-  ) -> AttributedString {
-    let parts = renderedAttributedParts(using: format, with: labelStyle, delimiter: delimiter)
-    if labelStyle == .omitted {
-      return parts.value ?? AttributedString()
-    }
-    var result = AttributedString(parts.label + separator)
-    if let value = parts.value {
-      result.append(value)
-    }
-    return result
   }
 }

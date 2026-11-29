@@ -10,8 +10,8 @@ import SwiftUI
 public enum QuickBackgroundStyle: Sendable {
   case glass(GlassTypeCompatible?)
   case standard(
-    tint: AnyShapeStyle?,
-    strokeIntensity: CGFloat = 0.7
+    tint: AnyShapeStyle? = nil,
+    strokeIntensity: CGFloat = 0.35
   )
 
   public static let glassRegular: Self = .glass(.regular)

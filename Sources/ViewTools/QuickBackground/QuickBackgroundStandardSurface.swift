@@ -19,16 +19,16 @@ struct QuickBackgroundStandardSurface<S: Shape>: View {
 
   var body: some View {
     shape
-      .fill(backgroundColour.opacity(0.3))
+      .fill(backgroundColour.opacity(0.2))
       .fill(material)
-      .stroke(
-        LinearGradient.lightFalloff(
-          .white.opacity(0.08),
-          direction: .topLeading,
-          falloffAmount: 0.9,
-        ),
-        lineWidth: 1,
-      )
+//      .stroke(
+//        LinearGradient.lightFalloff(
+//          .white.opacity(0.08),
+//          direction: .topLeading,
+//          falloffAmount: 0.9,
+//        ),
+//        lineWidth: 1,
+//      )
       .stroke(
         backgroundColour.opacity(strokeIntensity),
         lineWidth: 1,

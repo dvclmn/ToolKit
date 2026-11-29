@@ -12,8 +12,9 @@ extension View {
   public func glassEffectCompatible<S: Shape>(
     _ glass: GlassTypeCompatible? = .regular,
     in shape: S,
+    isEnabled: Bool = true
   ) -> some View {
-    if #available(anyAppleOS 26.0, *), let glass {
+    if #available(anyAppleOS 26.0, *), let glass, isEnabled {
       glassEffect(glass.glassType, in: shape)
     } else {
       self

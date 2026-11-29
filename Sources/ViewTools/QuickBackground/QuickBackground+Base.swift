@@ -15,20 +15,26 @@ struct QuickBackgroundBaseModifier<S: Shape>: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .glassEffectCompatible(style.glassEffect, in: shape)
+      .glassEffectCompatible(
+        style.glassEffect,
+        in: shape,
+        isEnabled: isEnabled,
+      )
       .clipShape(shape)
       .background {
-        switch style {
-          case .standard(let tint, let strokeIntensity):
-            QuickBackgroundStandardSurface(
-              isEnabled: isEnabled,
-              shape: shape,
-              tint: tint,
-              strokeIntensity: strokeIntensity
-            )
+        if isEnabled {
+          switch style {
+            case .standard(let tint, let strokeIntensity):
+              QuickBackgroundStandardSurface(
+                isEnabled: isEnabled,
+                shape: shape,
+                tint: tint,
+                strokeIntensity: strokeIntensity,
+              )
 
-          case .glass:
-            EmptyView()
+            case .glass:
+              EmptyView()
+          }
         }
       }
   }

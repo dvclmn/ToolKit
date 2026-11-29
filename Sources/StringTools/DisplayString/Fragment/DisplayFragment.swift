@@ -17,7 +17,7 @@ public struct DisplayFragment: DisplayFragmentRenderable {
   private let _render: @Sendable (FloatDisplayFormat, AbbreviableLabel.Style, String) -> AttributedString
 
   /// Wraps a renderable value.
-  init<R: DisplayFragmentRenderable>(_ base: R) {
+  private init<R: DisplayFragmentRenderable>(_ base: R) {
     self._render = { format, style, delimiter in
       base.renderAttributed(using: format, with: style, delimiter: delimiter)
     }
@@ -38,7 +38,7 @@ public struct DisplayFragment: DisplayFragmentRenderable {
 }
 
 extension DisplayFragment {
-  /// Creates a display fragment from an optional, dynamically typed value.
+  /// Preserves attributes in attributed strings and defers formatting of supported numeric and geometry values until rendering. Other values use their textual description.
   public static func make(from value: Any?) -> DisplayFragment {
     switch value {
       case let fragment as DisplayFragment:

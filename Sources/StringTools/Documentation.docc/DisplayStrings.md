@@ -16,9 +16,12 @@ let output = DisplayString(format: .init(decimalPlaces: 1)) {
 }
 
 let text = output.text
+let blocks = output.renderedBlocks // Two strings. The indented section occupies one entry.
 ```
 
 For the size in this example, an English locale produces `Size: Width: 120.0, Height: 80.0`. The outer pair owns `Size: `, the size joins its two components with `, `, and each component owns its own label and pair separator.
+
+## Formatting component values
 
 Use the property for the standard preset, the preset method for common presentations, or the detailed overload to specify numeric precision, component labels and the delimiter between components.
 
@@ -26,21 +29,41 @@ Use the property for the standard preset, the preset method for common presentat
 let size = CGSize(width: 120, height: 80)
 size.displayString
 size.displayString(.concise)
-size.displayString(using: .init(decimalPlaces: 1), labels: .abbreviated, delimiter: " × ")
+size.displayString(using: .init(decimalPlaces: 1), componentLabels: .abbreviated, delimiter: " × ")
 // W: 120.0 × H: 80.0 in an English locale
 ```
 
-Pass `labels: .omitted` to render just the component values. The delimiter still joins the components, so use `" x "` for spaced dimensions or `"x"` for compact dimensions. A surrounding ``Labeled`` can supply a title for the result.
+Pass `componentLabels: .omitted` to render just the component values. The delimiter still joins the components, so use `" x "` for spaced dimensions or `"x"` for compact dimensions. A surrounding ``Labeled`` can supply a title for the result.
 
 ```swift
-let dimensions = size.displayString(using: .fromPreset(.concise), labels: .omitted, delimiter: " x ")
+let dimensions = size.attributedDisplayString(using: .fromPreset(.concise), componentLabels: .omitted, delimiter: " x ")
 let output = DisplayString {
   Labeled("Dimensions", value: dimensions, separator: " ")
 }
 // Dimensions 120 x 80 in an English locale
 ```
 
-`CGSize.attributedDisplayString(using:labels:delimiter:)` takes the same options and marks the inserted delimiter with ``DisplayRole/componentDelimiter``. Pass the attributed result to ``Labeled`` to give a view renderer access to the role. A plain-text renderer uses the characters of the same value.
+The attributed size marks the inserted delimiter, including any surrounding spaces, with ``DisplayRole/componentDelimiter``. A renderer can inspect `run[DisplayRoleAttribute.self]` to style that run even if the same characters occur in a label or number. Passing the attributed value into ``Labeled`` preserves the runs for a structured renderer such as ViewKit’s InfoBar. Reading ``DisplayString/text`` gives the plain characters.
+
+Pass the size itself as the value when it should inherit the surrounding numeric format. Passing a formatted `String` or `AttributedString` fixes the digits, component labels and delimiter at the point of formatting.
+
+## Choosing which labels to show
+
+``Labeled/labelStyle(_:)`` controls the labels *inside* a pair’s value. For example, `Labeled("Dimensions", value: size).labelStyle(.omitted)` keeps the outer “Dimensions” label and renders the width and height as numbers. To hide “Dimensions” and its separator, apply ``Labeled/labelsHidden()``. A structured renderer can still read the outer label for accessibility.
+
+Use ``DisplayGroup`` to give several blocks a common label presentation. The builder inserts each child at the group’s position. A group adds no output block or separator of its own.
+
+```swift
+let output = DisplayString {
+  DisplayGroup {
+    Labeled("Zoom", icon: .symbol("magnifyingglass"), value: "75%")
+    Labeled("Layers", value: 3).labelDisplay(.titleOnly)
+  }
+  .labelDisplay(.iconOnly)
+}
+```
+
+A view renderer can use the group’s icon-only preference for Zoom. Layers keeps its explicit title-only preference. Both labels appear in plain text. Group defaults also reach labelled blocks inside ``Indented``, and a preference set by an inner group takes precedence. Applying ``DisplayGroup/labelsHidden()`` hides every descendant block’s outer label, including those with their own display preference.
 
 ## Percentages
 
@@ -70,8 +93,13 @@ Use `value.toPercentString(within: range)` for progress through a range. For exa
 
 - ``Labeled``
 - ``Indented``
-- ``IndentedLines``
+- ``DisplayGroup``
 - ``Divider``
+
+### Attributed Output
+
+- ``DisplayRole``
+- ``DisplayRoleAttribute``
 
 ### Numeric Formatting
 

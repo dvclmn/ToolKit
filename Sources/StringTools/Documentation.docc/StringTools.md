@@ -1,18 +1,12 @@
 # ``StringTools``
 
-String formatting, display-string composition, range conversion, and text-layout
-helpers used across ToolKit.
+String formatting, display-string composition, range conversion, and text-layout helpers used across ToolKit.
 
 ## Overview
 
-StringTools contains the text-focused layer of ToolKit. It includes safe string
-and range conversion helpers, line splitting, pluralisation, Boolean and numeric
-display formatting, attributed-string conveniences, and small builders for
-debug-friendly display output.
+StringTools contains the text-focused layer of ToolKit. It includes safe string and range conversion helpers, line splitting, pluralisation, Boolean and numeric display formatting, attributed-string conveniences, and small builders for debug-friendly display output.
 
-The target is intentionally lightweight: formatting rules live in value types,
-builder nodes are small and composable, and platform-specific helpers are kept
-behind availability checks where needed.
+The target is intentionally lightweight: formatting rules live in value types, builder nodes are small and composable, and platform-specific helpers are kept behind availability checks where needed.
 
 ## Topics
 
@@ -37,7 +31,9 @@ behind availability checks where needed.
 - ``DisplayFragment``
 - ``Labeled``
 - ``Indented``
-- ``IndentedLines``
+- ``DisplayGroup``
+- ``DisplayRole``
+- ``DisplayRoleAttribute``
 - ``Divider``
 
 ### Floating-Point Display

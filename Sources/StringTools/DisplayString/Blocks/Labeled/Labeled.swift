@@ -39,6 +39,8 @@ public struct Labeled: Sendable {
 
   /// Per-item float format override. Inherits from context when `nil`.
   public let formatOverride: FloatDisplayFormat?
+
+  /// The label style inherited by components inside the value. The enclosing renderer styles the outer label.
   public var styleOverride: AbbreviableLabel.Style?
 
   init(
@@ -57,30 +59,13 @@ public struct Labeled: Sendable {
     self.formatOverride = formatOverride
     self.styleOverride = styleOverride
   }
-
-  @available(*, deprecated, renamed: "init(label:value:separator:formatOverride:styleOverride:)")
-  init(
-    key: AbbreviableLabel,
-    value: DisplayFragment?,
-    separator: String = ": ",
-    formatOverride: FloatDisplayFormat? = nil,
-    styleOverride: AbbreviableLabel.Style? = nil,
-  ) {
-    self.init(
-      label: key,
-      value: value,
-      separator: separator,
-      formatOverride: formatOverride,
-      styleOverride: styleOverride,
-    )
-  }
 }
 
 // MARK: - Convenience initialisers
 
 extension Labeled {
 
-  /// Creates a labelled value from a label string and optional value.
+  /// Creates a labelled value. Passing `nil` renders the text `"nil"`.
   public init(
     _ label: String,
     value: Any?,

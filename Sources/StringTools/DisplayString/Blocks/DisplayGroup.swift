@@ -9,7 +9,8 @@ import CoreTools
 
 /// Groups display blocks so they can share a visual label preference.
 ///
-/// The builder inserts the group's blocks in order at the group's position.
+/// The builder inserts the group's blocks in source order, preserving their individual
+/// boundaries in ``DisplayString/renderedBlocks``. Preferences reach labelled blocks inside indented sections.
 public struct DisplayGroup: Sendable {
   private let content: [DisplayBlock]
   private var labelDisplayOverride: LabelDisplay?
@@ -28,7 +29,7 @@ public struct DisplayGroup: Sendable {
     return result
   }
 
-  /// Hides the labels and icons of labelled blocks in this group.
+  /// Applies ``Labeled/labelsHidden()`` to every labelled block in the group, including items with an explicit display preference.
   public func labelsHidden() -> Self {
     var result = self
     result.hidesLabels = true

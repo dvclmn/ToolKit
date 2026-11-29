@@ -13,7 +13,11 @@ public enum DisplayRole: Hashable, Sendable {
   case componentDelimiter
 }
 
-/// Carries a display role so renderers can choose how to present the run.
+/// Identifies semantic runs in attributed display output.
+///
+/// Read `run[DisplayRoleAttribute.self]` while iterating an attributed
+/// string’s runs. The component renderer marks the full inserted delimiter,
+/// including its spaces. Label/value separators receive no role.
 public enum DisplayRoleAttribute: AttributedStringKey {
   public typealias Value = DisplayRole
   public static let name = "com.dvclmn.toolkit.display-string.role"

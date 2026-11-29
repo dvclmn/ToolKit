@@ -16,6 +16,7 @@ public struct Indented: Sendable {
   public let content: [DisplayBlock]
   
   public let displayStyle: DisplayStyle
+  /// Spaces before each plain line or after the leading glyph on tree continuation lines. Negative widths use zero spaces.
   public let indentation: Int
 }
 
@@ -30,7 +31,7 @@ extension Indented {
     self.title = title
     self.content = content()
     self.displayStyle = displayStyle
-    self.indentation = indentation
+    self.indentation = max(0, indentation)
   }
 
   func render(
@@ -59,14 +60,3 @@ extension Indented {
 
   }
 }
-
-//extension Indented {
-//  /// for ``DisplayStringBuilder``
-//  static func makeFromLines (_ indentedLines: IndentedLines) -> Self {
-//    let blocks: [DisplayBlock] = indentedLines.lines.map {
-//      DisplayBlock.text(DisplayFragment($0))
-//    }
-//    return Self.init(title: indentedLines.title, content: blocks)
-//  }
-//
-//}

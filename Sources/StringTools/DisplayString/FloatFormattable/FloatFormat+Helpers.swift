@@ -62,8 +62,8 @@ extension FloatFormattable {
       .number
         .precision(
           .integerAndFractionLength(
-            integer: integerLength,
-            fraction: format.decimalPlaces
+            integerLimits: integerLength...,
+            fractionLimits: format.decimalPlaces...format.decimalPlaces
           )
         )
         .grouping(format.grouping)

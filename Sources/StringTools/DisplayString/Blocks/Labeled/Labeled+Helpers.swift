@@ -18,7 +18,8 @@ extension Labeled {
     return (parts.label, parts.value.map { String($0.characters) })
   }
 
-  /// Renders the label and optional value while preserving the value's attributes.
+  /// Returns the outer label in the supplied style, even when hidden, and preserves the value's attributes.
+  /// The value inherits the format and label style unless the pair supplies an override.
   @_spi(Internal) public func renderedAttributedParts(
     using format: FloatDisplayFormat = .default,
     with labelStyle: AbbreviableLabel.Style = .standard,

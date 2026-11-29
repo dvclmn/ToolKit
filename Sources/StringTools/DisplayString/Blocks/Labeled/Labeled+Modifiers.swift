@@ -27,7 +27,10 @@ extension Labeled {
     return result
   }
 
-  /// Hides this label and icon while retaining the label text for accessibility.
+  /// Omits the outer label and its separator from text output.
+  ///
+  /// Component labels inside the value keep their own style. View renderers
+  /// can hide the icon and retain the outer label for accessibility.
   public func labelsHidden() -> Self {
     var result = self
     result.labelIsHidden = true

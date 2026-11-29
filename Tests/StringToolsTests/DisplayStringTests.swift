@@ -99,6 +99,16 @@ struct DisplayStringTests {
     #expect(label.labelDisplayOverride == .iconOnly)
   }
 
+  @Test func minimumIntegerLengthPreservesLargerNumbers() {
+    let format = FloatDisplayFormat(decimalPlaces: 1, integerLength: 2, grouping: .never)
+    #expect(1234.5.displayString(using: format) == 1234.5.displayString(using: .init(decimalPlaces: 1, grouping: .never)))
+  }
+
+  @Test func negativeIndentationUsesZeroSpaces() {
+    let section = Indented(displayStyle: .plain, indentation: -1) { "Item" }
+    #expect(DisplayString { section }.text == "\nItem\n")
+  }
+
   @Test func scalarFragmentsRetainPrecisionThroughTypeErasure() {
     let format = FloatDisplayFormat(decimalPlaces: 1)
     let point = CGPoint(x: 1.125, y: 2.875)
@@ -125,7 +135,7 @@ struct DisplayStringTests {
     let size = CGSize(width: 300, height: 400)
     let width = size.width.displayString(using: format)
     let height = size.height.displayString(using: format)
-    let dimensions = size.displayString(using: format, labels: .omitted, delimiter: delimiter)
+    let dimensions = size.displayString(using: format, componentLabels: .omitted, delimiter: delimiter)
     #expect(dimensions == width + delimiter + height)
 
     let pair = Labeled("Dimensions", value: size, separator: " ").labelStyle(.omitted)
@@ -137,8 +147,8 @@ struct DisplayStringTests {
   func attributedDimensionsTagOnlyTheInsertedDelimiter(_ delimiter: String) {
     let format = FloatDisplayFormat.fromPreset(.concise)
     let size = CGSize(width: 300, height: 400)
-    let attributed = size.attributedDisplayString(using: format, labels: .omitted, delimiter: delimiter)
-    let plain = size.displayString(using: format, labels: .omitted, delimiter: delimiter)
+    let attributed = size.attributedDisplayString(using: format, componentLabels: .omitted, delimiter: delimiter)
+    let plain = size.displayString(using: format, componentLabels: .omitted, delimiter: delimiter)
     let taggedRuns = attributed.runs.compactMap { run -> String? in
       guard run[DisplayRoleAttribute.self] == .componentDelimiter else { return nil }
       return String(attributed[run.range].characters)

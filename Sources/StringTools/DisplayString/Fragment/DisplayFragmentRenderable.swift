@@ -8,7 +8,7 @@
 import Foundation
 
 /// A value that can render itself as a display-string fragment.
-package protocol DisplayFragmentRenderable: Sendable {
+protocol DisplayFragmentRenderable: Sendable {
   func renderAttributed(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
@@ -18,7 +18,7 @@ package protocol DisplayFragmentRenderable: Sendable {
 
 extension DisplayFragmentRenderable {
   /// Renders just the characters of the display fragment.
-  package func render(
+  func render(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,
@@ -28,7 +28,7 @@ extension DisplayFragmentRenderable {
 }
 
 extension String: DisplayFragmentRenderable {
-  package func renderAttributed(
+  func renderAttributed(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,
@@ -36,7 +36,7 @@ extension String: DisplayFragmentRenderable {
 }
 
 extension AttributedString: DisplayFragmentRenderable {
-  package func renderAttributed(
+  func renderAttributed(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,

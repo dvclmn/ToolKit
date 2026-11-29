@@ -22,7 +22,7 @@ extension CGPoint: FloatComponentsLabeled {
     render(using: format, with: componentLabels, delimiter: delimiter)
   }
 
-  package var components: [Labeled] {
+  var components: [Labeled] {
     [
       .init("X", value: x),
       .init("Y", value: y),
@@ -54,7 +54,7 @@ extension CGSize: FloatComponentsLabeled {
     renderAttributed(using: format, with: componentLabels, delimiter: delimiter)
   }
 
-  package var components: [Labeled] {
+  var components: [Labeled] {
     [
       .init(
         label: AbbreviableLabel("Width", abbreviated: "W"),
@@ -83,7 +83,7 @@ extension NSRect: FloatComponentsLabeled {
     render(using: format, with: componentLabels, delimiter: delimiter)
   }
 
-  package var components: [Labeled] { origin.components + size.components }
+  var components: [Labeled] { origin.components + size.components }
 }
 
 // MARK: - CGVector
@@ -101,7 +101,7 @@ extension CGVector: FloatComponentsLabeled {
     render(using: format, with: componentLabels, delimiter: delimiter)
   }
 
-  package var components: [Labeled] {
+  var components: [Labeled] {
     [
       .init("DX", value: dx),
       .init("DY", value: dy),
@@ -124,7 +124,7 @@ extension UnitPoint: FloatComponentsLabeled {
     render(using: format, with: componentLabels, delimiter: delimiter)
   }
 
-  package var components: [Labeled] {
+  var components: [Labeled] {
     [
       .init("X", value: x),
       .init("Y", value: y),

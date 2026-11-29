@@ -61,12 +61,6 @@ extension DisplayStringBuilder {
     [.divider(value)]
   }
 
-  /// Adds support for line-based indented content.
-//  public static func buildExpression(_ value: IndentedLines) -> [DisplayBlock] {
-//    guard !value.lines.isEmpty else { return [] }
-//    return [.indented(.makeFromLines(value))]
-//  }
-
   /// Adds support for values that already provide a description.
   public static func buildExpression(_ value: any CustomStringConvertible) -> [DisplayBlock] {
     [.text(.make(from: value))]

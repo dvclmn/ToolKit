@@ -7,13 +7,13 @@
 
 import Foundation
 
-/// Ordered labelled components shared by geometry types in StringTools and ViewTools.
-package protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPresetRenderable {
+/// The ordered components of a geometry value. Each inserted delimiter carries a display role.
+protocol FloatComponentsLabeled: DisplayFragmentRenderable, DisplayPresetRenderable {
   var components: [Labeled] { get }
 }
 
 extension FloatComponentsLabeled {
-  package func renderAttributed(
+  func renderAttributed(
     using format: FloatDisplayFormat,
     with labelStyle: AbbreviableLabel.Style,
     delimiter: String,

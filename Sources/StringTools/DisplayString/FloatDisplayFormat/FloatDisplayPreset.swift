@@ -12,10 +12,10 @@ public enum FloatDisplayPreset: String, CaseIterable, Sendable {
   /// Two decimal places with automatic grouping.
   case standard
 
-  /// No decimal places.
+  /// Whole numbers with abbreviated component labels where available.
   case concise
 
-  /// No decimal places.
+  /// Whole numbers with standard component labels.
   case wholeNumber
 
   /// Always reserve sign space, replacing visible plus signs with a space.

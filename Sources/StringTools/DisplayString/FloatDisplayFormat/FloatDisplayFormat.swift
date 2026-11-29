@@ -8,8 +8,7 @@
 import Foundation
 
 /// Describes how a single floating-point value is formatted.
-/// Deliberately limited to numeric concerns only — no separator,
-/// label, or grouping/joining logic lives here.
+/// Controls digit grouping, precision and sign display for each number in a composite value.
 public struct FloatDisplayFormat: Equatable, Sendable {
 
   public var style: Style = .number

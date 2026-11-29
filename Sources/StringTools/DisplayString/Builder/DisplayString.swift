@@ -5,7 +5,7 @@
 //  Created by Dave Coleman on 2/10/2025.
 //
 
-/// A rendered text description built from display blocks.
+/// A collection of display blocks and the defaults used to render them as plain text.
 public struct DisplayString {
 
   private let blocks: [DisplayBlock]
@@ -20,6 +20,7 @@ public struct DisplayString {
   /// because label styling is a presentation concern, not a float-formatting concern.
   private let labelStyle: AbbreviableLabel.Style
 
+  /// Creates a display string from existing blocks, preserving their order and boundaries.
   public init(
     _ blocks: [DisplayBlock],
     separator: String,
@@ -75,7 +76,8 @@ extension DisplayString {
     return DisplayString(blocks, separator: lineSeparator, format: newFormat, labelStyle: labelStyle)
   }
 
-  /// Returns a copy that renders labels with the supplied style.
+  /// Returns a copy with a default style for outer and component labels.
+  /// A ``Labeled/labelStyle(_:)`` override takes precedence inside that pair’s value.
   public func labelStyle(_ style: AbbreviableLabel.Style) -> DisplayString {
     DisplayString(blocks, separator: lineSeparator, format: format, labelStyle: style)
   }

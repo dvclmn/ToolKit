@@ -9,39 +9,14 @@ import Foundation
 
 extension Indented {
   struct LineRenderer {
-    //    let indent: String
-
-    /// Controls which glyph set is used when drawing the tree structure.
-    /// Defaults to `.rounded` to match the previous behaviour.
-    //    let glyphStyle: GlyphStyle
     let displayStyle: DisplayStyle
     let indentation: Int
-
-    init(
-      //      indent: String,
-      displayStyle: DisplayStyle,
-      indentation: Int,
-      //      glyphStyle: GlyphStyle,
-
-    ) {
-      //      self.indent = indent
-      self.displayStyle = displayStyle
-      self.indentation = indentation
-    }
   }
 }
 
 extension Indented.LineRenderer {
 
   private var indent: String { String(repeating: " ", count: indentation) }
-
-  /// The concrete glyphs of the selected style.
-  private var glyphs: Indented.IndentGlyphs? {
-    switch displayStyle {
-      case .plain: nil
-      case .treeGlyphs(let style): style.glyphs
-    }
-  }
 
   /// Builds a list of indented, tree-like lines from the provided element strings.
   /// - Parameter elements: Each element may span multiple lines. The first line

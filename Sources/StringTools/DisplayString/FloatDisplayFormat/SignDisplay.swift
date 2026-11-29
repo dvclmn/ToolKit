@@ -21,7 +21,7 @@ public enum SignDisplay: Sendable, Equatable {
 
   // MARK: - Formatting helpers
 
-  package func processingLeadingPlus(in value: String) -> String {
+  func processingLeadingPlus(in value: String) -> String {
     // Only act on an explicit leading plus sign.
     guard let first = value.first, first == "+" else { return value }
     switch self {
@@ -40,14 +40,14 @@ public enum SignDisplay: Sendable, Equatable {
     }
   }
 
-  package var shouldPostProcess: Bool {
+  var shouldPostProcess: Bool {
     switch self {
       case .standard, .none: false
       case .always: true
     }
   }
 
-  package var toNativeStrategy: FloatingPointFormatStyle<Double>.Configuration.SignDisplayStrategy {
+  var toNativeStrategy: FloatingPointFormatStyle<Double>.Configuration.SignDisplayStrategy {
     switch self {
       case .standard: .automatic
       case .always: .always(includingZero: true)

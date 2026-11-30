@@ -5,8 +5,8 @@
 //  Created by Dave Coleman on 19/11/2025.
 //
 
-import SwiftUI
 import CoreTools
+import SwiftUI
 
 extension Color {
   init(codableColour: SystemColour) {
@@ -18,61 +18,50 @@ extension ColourDescriptor {
 
   public var swiftUIColor: Color? {
     switch self {
-      case .hex(let hex):
-        return Color(hex: hex)
+      case .hex(let hex): Color(hex: hex)
 
       case .rgb(let model):
-        return Color(
+        Color(
           red: model.red,
           green: model.green,
           blue: model.blue,
-          opacity: model.alpha
+          opacity: model.alpha,
         )
 
       case .rgbRaw(let r, let g, let b, let opacity):
-        return Color(
+        Color(
           Color.RGBColorSpace.sRGB,
           red: r,
           green: g,
           blue: b,
-          opacity: opacity
+          opacity: opacity,
         )
 
       case .hsv(let model):
-        //        return model.toColour
-        return Color(
+        Color(
           hue: model.hue,
           saturation: model.saturation,
           brightness: model.brightness,
-          opacity: model.alpha
+          opacity: model.alpha,
         )
       case .hsvRaw(let h, let s, let v, let opacity):
-        //      case .hsv(let model):
-        //        return model.toColour
-        return Color(
+        Color(
           hue: h,
           saturation: s,
           brightness: v,
-          opacity: opacity
+          opacity: opacity,
         )
 
       case .grey(let value, let opacity):
-        return Color(
+        Color(
           hue: 0,
           saturation: 0,
           brightness: value,
-          opacity: opacity
+          opacity: opacity,
         )
 
-      case .system(let system, let opacity):
-        return system.toColour.opacity(opacity)
+      case .system(let system, let opacity): system.toColour.opacity(opacity)
 
-//      case .mix(let a, let b, let t, let opacity):
-//        return ColourMix(
-//          primary: a,
-//          secondary: b,
-//          strength: t
-//        ).colour.opacity(opacity)
     }
   }
 }

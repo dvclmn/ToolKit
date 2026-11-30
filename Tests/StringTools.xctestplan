@@ -1,0 +1,26 @@
+{
+  "configurations" : [
+    {
+      "id" : "D8D6CE18-64EA-4050-A3EA-3CD0299419A2",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true,
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "StringToolsTests",
+        "name" : "StringToolsTests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -49,7 +49,7 @@ Pass the size itself as the value when it should inherit the surrounding numeric
 
 ## Choosing which labels to show
 
-``Labeled/labelStyle(_:)`` controls the labels *inside* a pair’s value. For example, `Labeled("Dimensions", value: size).labelStyle(.omitted)` keeps the outer “Dimensions” label and renders the width and height as numbers. To hide “Dimensions” and its separator, apply ``Labeled/labelsHidden()``. A structured renderer can still read the outer label for accessibility.
+``Labeled/componentLabelStyle(_:)`` controls the labels *inside* a pair’s value. For example, `Labeled("Dimensions", value: size).componentLabelStyle(.omitted)` keeps the outer “Dimensions” label and renders the width and height as numbers. To hide “Dimensions” and its separator, apply ``Labeled/labelsHidden()``. A structured renderer can still read the outer label for accessibility.
 
 Use ``DisplayGroup`` to give several blocks a common label presentation. The builder inserts each child at the group’s position. A group adds no output block or separator of its own.
 

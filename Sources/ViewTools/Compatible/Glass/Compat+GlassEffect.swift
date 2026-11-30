@@ -14,7 +14,7 @@ extension View {
     in shape: S,
     isEnabled: Bool = true
   ) -> some View {
-    if #available(anyAppleOS 26.0, *), let glass, isEnabled {
+    if #available(iOS 26.0, macOS 26.0, *), let glass, isEnabled {
       glassEffect(glass.glassType, in: shape)
     } else {
       self
@@ -30,12 +30,12 @@ public enum GlassTypeCompatible: Sendable, Equatable {
   public static let regular: Self = .regular()
 
   /// Wraps a SwiftUI glass effect with all of its configuration intact.
-  @available(anyAppleOS 26.0, *)
+  @available(iOS 26.0, macOS 26.0, *)
   public init(glass: Glass) {
     self = .native(NativeGlass(glass))
   }
 
-  @available(anyAppleOS 26.0, *)
+  @available(iOS 26.0, macOS 26.0, *)
   public var glassType: Glass {
     switch self {
       case .regular(let tint):
@@ -52,19 +52,19 @@ public enum GlassTypeCompatible: Sendable, Equatable {
     // Erase the type so the enum can also be stored on earlier OS versions.
     private let storage: any Sendable
 
-    @available(anyAppleOS 26.0, *)
+    @available(iOS 26.0, macOS 26.0, *)
     fileprivate init(_ glass: Glass) {
       self.storage = glass
     }
 
-    @available(anyAppleOS 26.0, *)
+    @available(iOS 26.0, macOS 26.0, *)
     fileprivate var value: Glass {
       // The only initializer stores a Glass.
       storage as! Glass
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
-      if #available(anyAppleOS 26.0, *) {
+      if #available(iOS 26.0, macOS 26.0, *) {
         return lhs.value == rhs.value
       }
       // NativeGlass can only be constructed on OS 26 or later.

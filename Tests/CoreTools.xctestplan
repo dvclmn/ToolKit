@@ -1,0 +1,26 @@
+{
+  "configurations" : [
+    {
+      "id" : "AA568409-E0AF-4CC2-B86F-5F2BDC795C44",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true,
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "CoreToolsTests",
+        "name" : "CoreToolsTests"
+      }
+    }
+  ],
+  "version" : 1
+}

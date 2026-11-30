@@ -9,7 +9,7 @@ import SwiftUI
 
 extension Font {
   public func scaledCompatible(by factor: CGFloat) -> Font {
-    if #available(anyAppleOS 26.0, *) {
+    if #available(iOS 26.0, macOS 26.0, *) {
       return scaled(by: factor)
     }
     return self

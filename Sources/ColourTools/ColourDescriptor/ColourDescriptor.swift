@@ -20,7 +20,7 @@
 // https://nilcoalescing.com/blog/EncodeAndDecodeSwiftUIColor/
 
 public enum ColourDescriptor: Codable, Equatable, Hashable, Sendable, Identifiable {
-  
+
   /// Supports up to 8-digit hex values. See ``RGBAConvertible``.
   case hex(String)
   case rgb(RGBColour)
@@ -39,20 +39,17 @@ public enum ColourDescriptor: Codable, Equatable, Hashable, Sendable, Identifiab
 }
 
 extension ColourDescriptor {
-  @available(*, deprecated, renamed: "hex(_:)")
-  public static func hex(_ string: String, opacity: Double = 1) -> Self {
-    .hex(string)
-  }
-}
-
-extension ColourDescriptor {
   public var id: Self { self }
 
   public init?(fromPrimitive primitiveColour: PrimitiveColour) {
     guard let colour = primitiveColour.toSystemColour else { return nil }
     self = ColourDescriptor.system(colour, opacity: 1.0)
   }
-  public var name: String {
+
+  @available(*, deprecated, renamed: "displayName")
+  public var name: String { displayName }
+
+  public var displayName: String {
     switch self {
       case .hex(let string):
         "Hex: \(string)"
@@ -75,11 +72,9 @@ extension ColourDescriptor {
       case .grey(let double, let opacity):
         "Grey: \(double), Opacity: \(opacity)"
 
-//      case .mix(let primary, let secondary, let strength, let opacity):
-//        "Mix: \(primary.description) + \(secondary.description), Amount: \(strength), Opacity: \(opacity)"
     }
   }
-  
+
   public init(_ rgbColour: RGBColour) {
     self = .rgb(rgbColour)
   }

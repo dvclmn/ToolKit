@@ -1,0 +1,26 @@
+{
+  "configurations" : [
+    {
+      "id" : "7A46DC87-C013-4C89-B94A-DE6C4620329E",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true,
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "ColourToolsTests",
+        "name" : "ColourToolsTests"
+      }
+    }
+  ],
+  "version" : 1
+}

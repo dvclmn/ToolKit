@@ -138,7 +138,7 @@ struct DisplayStringTests {
     let dimensions = size.displayString(using: format, componentLabels: .omitted, delimiter: delimiter)
     #expect(dimensions == width + delimiter + height)
 
-    let pair = Labeled("Dimensions", value: size, separator: " ").labelStyle(.omitted)
+    let pair = Labeled("Dimensions", value: size, separator: " ").componentLabelStyle(.omitted)
     let block = DisplayBlock.labeled(pair)
     #expect(block.displayString(using: format, labels: .standard, delimiter: delimiter) == "Dimensions " + dimensions)
   }
@@ -161,7 +161,7 @@ struct DisplayStringTests {
     #expect(pair.renderedAttributedParts().value == attributed)
     #expect(pair.renderedParts().value == plain)
 
-    let nested = Labeled("Dimensions", value: size, format: format).labelStyle(.omitted)
+    let nested = Labeled("Dimensions", value: size, format: format).componentLabelStyle(.omitted)
     #expect(nested.renderedAttributedParts(delimiter: delimiter).value == attributed)
   }
 }

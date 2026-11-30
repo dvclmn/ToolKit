@@ -6,7 +6,7 @@
 //
 
 /// A serialisable colour description that can hold concrete model colours,
-/// raw components, system colours, greys, hex strings, and simple mixes.
+/// raw components, system colours, greys, hex strings.
 ///
 /// Use this when stored data or lightweight core models need to refer to a
 /// colour without depending on SwiftUI `Color` or AppKit `NSColor`.

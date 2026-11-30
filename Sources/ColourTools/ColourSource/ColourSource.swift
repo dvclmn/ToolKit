@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// TODO: Can this produce a SwiftUI ShapeStyle?
 public enum ColourSource: Sendable, Hashable, Codable {
 
   case solid(ColourDescriptor)
@@ -49,7 +48,7 @@ extension ColourSource {
         let toColour = to.swiftUIColor
         if let fromColour, let toColour {
           colours = [
-            fromColour.mixCompatible(
+            fromColour.mixIfAvailable(
               with: toColour,
               by: amount,
               in: .perceptual,

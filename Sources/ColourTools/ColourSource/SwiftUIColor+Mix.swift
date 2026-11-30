@@ -9,7 +9,7 @@ import SwiftUI
 import CoreTools
 
 extension Color {
-  public func mixCompatible(
+  public func mixIfAvailable(
     with rhs: Self,
     by fraction: Double,
     in colorSpace: Gradient.ColorSpace = .perceptual,
@@ -33,14 +33,14 @@ extension Array where Element == Color {
   ) -> Color {
     guard let first = self.first else { return fallback }
     return self.dropFirst().reduce(first) { accumulated, next in
-      accumulated.mixCompatible(with: next, by: fraction)
+      accumulated.mixIfAvailable(with: next, by: fraction)
     }
   }
 }
 
 extension SystemColour {
   public func withMix(_ colour: Self, _ amount: Double) -> Color {
-    self.toColour.mixCompatible(
+    self.toColour.mixIfAvailable(
       with: colour.toColour,
       by: amount,
       in: .perceptual,
